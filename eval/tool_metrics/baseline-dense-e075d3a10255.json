@@ -1,0 +1,5106 @@
+{
+  "tool_metrics_version": "1",
+  "source": {
+    "file": "eval/results/baseline-dense-e075d3a10255.json",
+    "sha256": "d59e29fc85582068c24868cdcc08f1524bb4c3f4c99213c202009623ed614b33",
+    "run_id": "baseline-dense-nogit",
+    "label": "baseline-dense",
+    "git_commit": "nogit",
+    "git_dirty": false,
+    "config_hash": "e075d3a10255",
+    "prompt_version": "sha256:e96ec6393c90",
+    "tool_schema_version": "sha256:88e7a8918c7f",
+    "agent_model": "gemini-3.1-flash-lite",
+    "benchmark_version": "sha256:a191190643d1",
+    "n_items_selected": 71,
+    "ids": null
+  },
+  "labels": {
+    "file": "eval/benchmark_tools.json",
+    "sha256": "53a5d36c02cff57cae80029b2bf82a51f46c76b59509bcd0d5205812c76dd3f2"
+  },
+  "method": {
+    "overlap_slack_ms": 50.0,
+    "concept_check": "ran",
+    "first_call": "earliest t0_ms when every call has one, else the first recorded call (completion order)"
+  },
+  "metrics": {
+    "overall": {
+      "n_items": 71,
+      "tool_calls": 146,
+      "calls_per_item": {
+        "1": 44,
+        "2": 9,
+        "3": 9,
+        "4": 3,
+        "5": 1,
+        "6": 1,
+        "8": 2,
+        "9": 2
+      },
+      "tools": {
+        "compare_companies": 1,
+        "compute_metric": 7,
+        "list_available_companies": 7,
+        "lookup_financial_fact": 50,
+        "search_filings": 81
+      },
+      "call_validity": {
+        "overall": {
+          "n": 146,
+          "of": 146,
+          "rate": 1.0
+        },
+        "by_tool": {
+          "compare_companies": {
+            "n": 1,
+            "of": 1,
+            "rate": 1.0
+          },
+          "compute_metric": {
+            "n": 7,
+            "of": 7,
+            "rate": 1.0
+          },
+          "list_available_companies": {
+            "n": 7,
+            "of": 7,
+            "rate": 1.0
+          },
+          "lookup_financial_fact": {
+            "n": 50,
+            "of": 50,
+            "rate": 1.0
+          },
+          "search_filings": {
+            "n": 81,
+            "of": 81,
+            "rate": 1.0
+          }
+        },
+        "failed_by_tool": {},
+        "items_with_a_failed_call": {
+          "n": 0,
+          "of": 71,
+          "rate": 0.0
+        }
+      },
+      "first_tool_ok": {
+        "n": 69,
+        "of": 71,
+        "rate": 0.9718
+      },
+      "tool_set_ok": {
+        "n": 68,
+        "of": 71,
+        "rate": 0.9577
+      },
+      "allowed_only_ok": {
+        "n": 68,
+        "of": 71,
+        "rate": 0.9577
+      },
+      "batched": {
+        "method": "t0",
+        "steps": 134,
+        "batched_steps": 9,
+        "calls_in_batched_steps": {
+          "n": 21,
+          "of": 146,
+          "rate": 0.1438
+        },
+        "items_with_a_batched_step": {
+          "n": 9,
+          "of": 71,
+          "rate": 0.1268
+        }
+      },
+      "more_calls_than_steps": {
+        "n": 12,
+        "of": 71,
+        "rate": 0.169,
+        "ids": [
+          "qa_0005",
+          "qa_0007",
+          "qa_0012",
+          "qa_0021",
+          "qa_0024",
+          "qa_0034",
+          "qa_0041",
+          "qa_0043",
+          "qa_0053",
+          "qa_0060",
+          "qa_0062",
+          "qa_0069"
+        ]
+      },
+      "redundant_calls": {
+        "items_measured": 71,
+        "redundant_calls": 3,
+        "items_with_one": 2
+      },
+      "arg_validity": {
+        "lookup_calls": 50,
+        "ticker_ok": {
+          "n": 50,
+          "of": 50,
+          "rate": 1.0
+        },
+        "concept_present": {
+          "n": 50,
+          "of": 50,
+          "rate": 1.0
+        },
+        "concept_resolved": {
+          "n": 47,
+          "of": 50,
+          "rate": 0.94
+        },
+        "concept_returns_rows": {
+          "n": 47,
+          "of": 50,
+          "rate": 0.94
+        },
+        "fiscal_year_exact": {
+          "n": 37,
+          "of": 37,
+          "rate": 1.0
+        },
+        "fiscal_year_omitted": {
+          "n": 0,
+          "of": 37,
+          "rate": 0.0
+        },
+        "fiscal_year_wrong": {
+          "n": 0,
+          "of": 37,
+          "rate": 0.0
+        }
+      },
+      "model_calls": {
+        "agent_mean": 2.85,
+        "total_mean": 3.82
+      },
+      "terminal_failures": {
+        "n": 2,
+        "recursion_limit": 2
+      },
+      "latency_excluding_terminal_failures": {
+        "n": 69,
+        "p50_ms": 3001.3,
+        "p95_ms": 35805.0,
+        "mean_ms": 8032.8,
+        "p50_ms_linear": 3001.3,
+        "p95_ms_linear": 35150.8
+      },
+      "latency_including_terminal_failures": {
+        "n": 71,
+        "p50_ms": 3021.1,
+        "p95_ms": 35805.0,
+        "mean_ms": 8526.0,
+        "p50_ms_linear": 3021.1,
+        "p95_ms_linear": 36486.2
+      },
+      "cost_usd": {
+        "mean": 0.002436,
+        "total": 0.173
+      },
+      "figure_primary": {
+        "n": 45,
+        "of": 46,
+        "rate": 0.9783
+      },
+      "verification": {
+        "verified": 69
+      }
+    },
+    "by_question_type": {
+      "comparative": {
+        "n_items": 4,
+        "tool_calls": 23,
+        "calls_per_item": {
+          "3": 1,
+          "5": 1,
+          "6": 1,
+          "9": 1
+        },
+        "tools": {
+          "list_available_companies": 2,
+          "lookup_financial_fact": 7,
+          "search_filings": 14
+        },
+        "call_validity": {
+          "overall": {
+            "n": 23,
+            "of": 23,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "list_available_companies": {
+              "n": 2,
+              "of": 2,
+              "rate": 1.0
+            },
+            "lookup_financial_fact": {
+              "n": 7,
+              "of": 7,
+              "rate": 1.0
+            },
+            "search_filings": {
+              "n": 14,
+              "of": 14,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 4,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 4,
+          "of": 4,
+          "rate": 1.0
+        },
+        "tool_set_ok": {
+          "n": 4,
+          "of": 4,
+          "rate": 1.0
+        },
+        "allowed_only_ok": {
+          "n": 4,
+          "of": 4,
+          "rate": 1.0
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 19,
+          "batched_steps": 1,
+          "calls_in_batched_steps": {
+            "n": 5,
+            "of": 23,
+            "rate": 0.2174
+          },
+          "items_with_a_batched_step": {
+            "n": 1,
+            "of": 4,
+            "rate": 0.25
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 2,
+          "of": 4,
+          "rate": 0.5,
+          "ids": [
+            "qa_0060",
+            "qa_0062"
+          ]
+        },
+        "redundant_calls": {
+          "items_measured": 4,
+          "redundant_calls": 0,
+          "items_with_one": 0
+        },
+        "arg_validity": {
+          "lookup_calls": 7,
+          "ticker_ok": {
+            "n": 7,
+            "of": 7,
+            "rate": 1.0
+          },
+          "concept_present": {
+            "n": 7,
+            "of": 7,
+            "rate": 1.0
+          },
+          "concept_resolved": {
+            "n": 7,
+            "of": 7,
+            "rate": 1.0
+          },
+          "concept_returns_rows": {
+            "n": 7,
+            "of": 7,
+            "rate": 1.0
+          },
+          "fiscal_year_exact": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "fiscal_year_omitted": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "fiscal_year_wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          }
+        },
+        "model_calls": {
+          "agent_mean": 5.5,
+          "total_mean": 6.25
+        },
+        "terminal_failures": {
+          "n": 1,
+          "recursion_limit": 1
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 3,
+          "p50_ms": 11044.3,
+          "p95_ms": 43569.3,
+          "mean_ms": 19599.3,
+          "p50_ms_linear": 11044.3,
+          "p95_ms_linear": 40316.8
+        },
+        "latency_including_terminal_failures": {
+          "n": 4,
+          "p50_ms": 11044.3,
+          "p95_ms": 43569.3,
+          "mean_ms": 17073.7,
+          "p50_ms_linear": 10270.5,
+          "p95_ms_linear": 38690.5
+        },
+        "cost_usd": {
+          "mean": 0.006082,
+          "total": 0.0243
+        },
+        "figure_primary": {
+          "n": 3,
+          "of": 3,
+          "rate": 1.0
+        },
+        "verification": {
+          "verified": 3
+        }
+      },
+      "list": {
+        "n_items": 8,
+        "tool_calls": 19,
+        "calls_per_item": {
+          "1": 6,
+          "4": 1,
+          "9": 1
+        },
+        "tools": {
+          "compare_companies": 1,
+          "list_available_companies": 1,
+          "search_filings": 17
+        },
+        "call_validity": {
+          "overall": {
+            "n": 19,
+            "of": 19,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "compare_companies": {
+              "n": 1,
+              "of": 1,
+              "rate": 1.0
+            },
+            "list_available_companies": {
+              "n": 1,
+              "of": 1,
+              "rate": 1.0
+            },
+            "search_filings": {
+              "n": 17,
+              "of": 17,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 8,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 8,
+          "of": 8,
+          "rate": 1.0
+        },
+        "tool_set_ok": {
+          "n": 7,
+          "of": 8,
+          "rate": 0.875
+        },
+        "allowed_only_ok": {
+          "n": 7,
+          "of": 8,
+          "rate": 0.875
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 19,
+          "batched_steps": 0,
+          "calls_in_batched_steps": {
+            "n": 0,
+            "of": 19,
+            "rate": 0.0
+          },
+          "items_with_a_batched_step": {
+            "n": 0,
+            "of": 8,
+            "rate": 0.0
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 1,
+          "of": 8,
+          "rate": 0.125,
+          "ids": [
+            "qa_0024"
+          ]
+        },
+        "redundant_calls": {
+          "items_measured": 8,
+          "redundant_calls": 1,
+          "items_with_one": 1
+        },
+        "arg_validity": null,
+        "model_calls": {
+          "agent_mean": 3.25,
+          "total_mean": 4.12
+        },
+        "terminal_failures": {
+          "n": 1,
+          "recursion_limit": 1
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 7,
+          "p50_ms": 3028.1,
+          "p95_ms": 37167.4,
+          "mean_ms": 10847.8,
+          "p50_ms_linear": 3028.1,
+          "p95_ms_linear": 32811.2
+        },
+        "latency_including_terminal_failures": {
+          "n": 8,
+          "p50_ms": 5861.4,
+          "p95_ms": 41587.5,
+          "mean_ms": 14690.3,
+          "p50_ms_linear": 4444.8,
+          "p95_ms_linear": 40040.5
+        },
+        "cost_usd": {
+          "mean": 0.002879,
+          "total": 0.023
+        },
+        "figure_primary": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "verification": {
+          "verified": 7
+        }
+      },
+      "multi_hop": {
+        "n_items": 1,
+        "tool_calls": 2,
+        "calls_per_item": {
+          "2": 1
+        },
+        "tools": {
+          "search_filings": 2
+        },
+        "call_validity": {
+          "overall": {
+            "n": 2,
+            "of": 2,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "search_filings": {
+              "n": 2,
+              "of": 2,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 1,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 1,
+          "of": 1,
+          "rate": 1.0
+        },
+        "tool_set_ok": {
+          "n": 1,
+          "of": 1,
+          "rate": 1.0
+        },
+        "allowed_only_ok": {
+          "n": 1,
+          "of": 1,
+          "rate": 1.0
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": {
+            "n": 0,
+            "of": 2,
+            "rate": 0.0
+          },
+          "items_with_a_batched_step": {
+            "n": 0,
+            "of": 1,
+            "rate": 0.0
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 0,
+          "of": 1,
+          "rate": 0.0,
+          "ids": []
+        },
+        "redundant_calls": {
+          "items_measured": 1,
+          "redundant_calls": 0,
+          "items_with_one": 0
+        },
+        "arg_validity": null,
+        "model_calls": {
+          "agent_mean": 3.0,
+          "total_mean": 4.0
+        },
+        "terminal_failures": {
+          "n": 0,
+          "recursion_limit": 0
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 1,
+          "p50_ms": 4739.5,
+          "p95_ms": 4739.5,
+          "mean_ms": 4739.5,
+          "p50_ms_linear": 4739.5,
+          "p95_ms_linear": 4739.5
+        },
+        "latency_including_terminal_failures": {
+          "n": 1,
+          "p50_ms": 4739.5,
+          "p95_ms": 4739.5,
+          "mean_ms": 4739.5,
+          "p50_ms_linear": 4739.5,
+          "p95_ms_linear": 4739.5
+        },
+        "cost_usd": {
+          "mean": 0.002617,
+          "total": 0.0026
+        },
+        "figure_primary": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "verification": {
+          "verified": 1
+        }
+      },
+      "negative": {
+        "n_items": 2,
+        "tool_calls": 5,
+        "calls_per_item": {
+          "2": 1,
+          "3": 1
+        },
+        "tools": {
+          "list_available_companies": 1,
+          "lookup_financial_fact": 2,
+          "search_filings": 2
+        },
+        "call_validity": {
+          "overall": {
+            "n": 5,
+            "of": 5,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "list_available_companies": {
+              "n": 1,
+              "of": 1,
+              "rate": 1.0
+            },
+            "lookup_financial_fact": {
+              "n": 2,
+              "of": 2,
+              "rate": 1.0
+            },
+            "search_filings": {
+              "n": 2,
+              "of": 2,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 2,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 1,
+          "of": 2,
+          "rate": 0.5
+        },
+        "tool_set_ok": {
+          "n": 1,
+          "of": 2,
+          "rate": 0.5
+        },
+        "allowed_only_ok": {
+          "n": 1,
+          "of": 2,
+          "rate": 0.5
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 5,
+          "batched_steps": 0,
+          "calls_in_batched_steps": {
+            "n": 0,
+            "of": 5,
+            "rate": 0.0
+          },
+          "items_with_a_batched_step": {
+            "n": 0,
+            "of": 2,
+            "rate": 0.0
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 0,
+          "of": 2,
+          "rate": 0.0,
+          "ids": []
+        },
+        "redundant_calls": {
+          "items_measured": 2,
+          "redundant_calls": 0,
+          "items_with_one": 0
+        },
+        "arg_validity": {
+          "lookup_calls": 2,
+          "ticker_ok": {
+            "n": 2,
+            "of": 2,
+            "rate": 1.0
+          },
+          "concept_present": {
+            "n": 2,
+            "of": 2,
+            "rate": 1.0
+          },
+          "concept_resolved": {
+            "n": 1,
+            "of": 2,
+            "rate": 0.5
+          },
+          "concept_returns_rows": {
+            "n": 1,
+            "of": 2,
+            "rate": 0.5
+          },
+          "fiscal_year_exact": {
+            "n": 2,
+            "of": 2,
+            "rate": 1.0
+          },
+          "fiscal_year_omitted": {
+            "n": 0,
+            "of": 2,
+            "rate": 0.0
+          },
+          "fiscal_year_wrong": {
+            "n": 0,
+            "of": 2,
+            "rate": 0.0
+          }
+        },
+        "model_calls": {
+          "agent_mean": 3.5,
+          "total_mean": 4.5
+        },
+        "terminal_failures": {
+          "n": 0,
+          "recursion_limit": 0
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 2,
+          "p50_ms": 4813.6,
+          "p95_ms": 34169.5,
+          "mean_ms": 19491.5,
+          "p50_ms_linear": 19491.6,
+          "p95_ms_linear": 32701.7
+        },
+        "latency_including_terminal_failures": {
+          "n": 2,
+          "p50_ms": 4813.6,
+          "p95_ms": 34169.5,
+          "mean_ms": 19491.5,
+          "p50_ms_linear": 19491.6,
+          "p95_ms_linear": 32701.7
+        },
+        "cost_usd": {
+          "mean": 0.002949,
+          "total": 0.0059
+        },
+        "figure_primary": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "verification": {
+          "verified": 2
+        }
+      },
+      "numerical": {
+        "n_items": 34,
+        "tool_calls": 60,
+        "calls_per_item": {
+          "1": 23,
+          "2": 2,
+          "3": 7,
+          "4": 1,
+          "8": 1
+        },
+        "tools": {
+          "compute_metric": 7,
+          "lookup_financial_fact": 35,
+          "search_filings": 18
+        },
+        "call_validity": {
+          "overall": {
+            "n": 60,
+            "of": 60,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "compute_metric": {
+              "n": 7,
+              "of": 7,
+              "rate": 1.0
+            },
+            "lookup_financial_fact": {
+              "n": 35,
+              "of": 35,
+              "rate": 1.0
+            },
+            "search_filings": {
+              "n": 18,
+              "of": 18,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 34,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 34,
+          "of": 34,
+          "rate": 1.0
+        },
+        "tool_set_ok": {
+          "n": 34,
+          "of": 34,
+          "rate": 1.0
+        },
+        "allowed_only_ok": {
+          "n": 34,
+          "of": 34,
+          "rate": 1.0
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 53,
+          "batched_steps": 7,
+          "calls_in_batched_steps": {
+            "n": 14,
+            "of": 60,
+            "rate": 0.2333
+          },
+          "items_with_a_batched_step": {
+            "n": 7,
+            "of": 34,
+            "rate": 0.2059
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 8,
+          "of": 34,
+          "rate": 0.2353,
+          "ids": [
+            "qa_0005",
+            "qa_0007",
+            "qa_0012",
+            "qa_0021",
+            "qa_0034",
+            "qa_0041",
+            "qa_0043",
+            "qa_0053"
+          ]
+        },
+        "redundant_calls": {
+          "items_measured": 34,
+          "redundant_calls": 2,
+          "items_with_one": 1
+        },
+        "arg_validity": {
+          "lookup_calls": 35,
+          "ticker_ok": {
+            "n": 35,
+            "of": 35,
+            "rate": 1.0
+          },
+          "concept_present": {
+            "n": 35,
+            "of": 35,
+            "rate": 1.0
+          },
+          "concept_resolved": {
+            "n": 33,
+            "of": 35,
+            "rate": 0.9429
+          },
+          "concept_returns_rows": {
+            "n": 33,
+            "of": 35,
+            "rate": 0.9429
+          },
+          "fiscal_year_exact": {
+            "n": 35,
+            "of": 35,
+            "rate": 1.0
+          },
+          "fiscal_year_omitted": {
+            "n": 0,
+            "of": 35,
+            "rate": 0.0
+          },
+          "fiscal_year_wrong": {
+            "n": 0,
+            "of": 35,
+            "rate": 0.0
+          }
+        },
+        "model_calls": {
+          "agent_mean": 2.53,
+          "total_mean": 3.53
+        },
+        "terminal_failures": {
+          "n": 0,
+          "recursion_limit": 0
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 34,
+          "p50_ms": 3021.1,
+          "p95_ms": 19536.2,
+          "mean_ms": 6080.6,
+          "p50_ms_linear": 3033.2,
+          "p95_ms_linear": 22120.5
+        },
+        "latency_including_terminal_failures": {
+          "n": 34,
+          "p50_ms": 3021.1,
+          "p95_ms": 19536.2,
+          "mean_ms": 6080.6,
+          "p50_ms_linear": 3033.2,
+          "p95_ms_linear": 22120.5
+        },
+        "cost_usd": {
+          "mean": 0.002092,
+          "total": 0.0711
+        },
+        "figure_primary": {
+          "n": 33,
+          "of": 34,
+          "rate": 0.9706
+        },
+        "verification": {
+          "verified": 34
+        }
+      },
+      "single_hop": {
+        "n_items": 17,
+        "tool_calls": 29,
+        "calls_per_item": {
+          "1": 13,
+          "2": 2,
+          "4": 1,
+          "8": 1
+        },
+        "tools": {
+          "list_available_companies": 1,
+          "search_filings": 28
+        },
+        "call_validity": {
+          "overall": {
+            "n": 29,
+            "of": 29,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "list_available_companies": {
+              "n": 1,
+              "of": 1,
+              "rate": 1.0
+            },
+            "search_filings": {
+              "n": 28,
+              "of": 28,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 17,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 16,
+          "of": 17,
+          "rate": 0.9412
+        },
+        "tool_set_ok": {
+          "n": 16,
+          "of": 17,
+          "rate": 0.9412
+        },
+        "allowed_only_ok": {
+          "n": 16,
+          "of": 17,
+          "rate": 0.9412
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 29,
+          "batched_steps": 0,
+          "calls_in_batched_steps": {
+            "n": 0,
+            "of": 29,
+            "rate": 0.0
+          },
+          "items_with_a_batched_step": {
+            "n": 0,
+            "of": 17,
+            "rate": 0.0
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 0,
+          "of": 17,
+          "rate": 0.0,
+          "ids": []
+        },
+        "redundant_calls": {
+          "items_measured": 17,
+          "redundant_calls": 0,
+          "items_with_one": 0
+        },
+        "arg_validity": null,
+        "model_calls": {
+          "agent_mean": 2.71,
+          "total_mean": 3.71
+        },
+        "terminal_failures": {
+          "n": 0,
+          "recursion_limit": 0
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 17,
+          "p50_ms": 2719.6,
+          "p95_ms": 32923.7,
+          "mean_ms": 8217.9,
+          "p50_ms_linear": 2719.6,
+          "p95_ms_linear": 35643.2
+        },
+        "latency_including_terminal_failures": {
+          "n": 17,
+          "p50_ms": 2719.6,
+          "p95_ms": 32923.7,
+          "mean_ms": 8217.9,
+          "p50_ms_linear": 2719.6,
+          "p95_ms_linear": 35643.2
+        },
+        "cost_usd": {
+          "mean": 0.002236,
+          "total": 0.038
+        },
+        "figure_primary": {
+          "n": 4,
+          "of": 4,
+          "rate": 1.0
+        },
+        "verification": {
+          "verified": 17
+        }
+      },
+      "temporal": {
+        "n_items": 5,
+        "tool_calls": 8,
+        "calls_per_item": {
+          "1": 2,
+          "2": 3
+        },
+        "tools": {
+          "list_available_companies": 2,
+          "lookup_financial_fact": 6
+        },
+        "call_validity": {
+          "overall": {
+            "n": 8,
+            "of": 8,
+            "rate": 1.0
+          },
+          "by_tool": {
+            "list_available_companies": {
+              "n": 2,
+              "of": 2,
+              "rate": 1.0
+            },
+            "lookup_financial_fact": {
+              "n": 6,
+              "of": 6,
+              "rate": 1.0
+            }
+          },
+          "failed_by_tool": {},
+          "items_with_a_failed_call": {
+            "n": 0,
+            "of": 5,
+            "rate": 0.0
+          }
+        },
+        "first_tool_ok": {
+          "n": 5,
+          "of": 5,
+          "rate": 1.0
+        },
+        "tool_set_ok": {
+          "n": 5,
+          "of": 5,
+          "rate": 1.0
+        },
+        "allowed_only_ok": {
+          "n": 5,
+          "of": 5,
+          "rate": 1.0
+        },
+        "batched": {
+          "method": "t0",
+          "steps": 7,
+          "batched_steps": 1,
+          "calls_in_batched_steps": {
+            "n": 2,
+            "of": 8,
+            "rate": 0.25
+          },
+          "items_with_a_batched_step": {
+            "n": 1,
+            "of": 5,
+            "rate": 0.2
+          }
+        },
+        "more_calls_than_steps": {
+          "n": 1,
+          "of": 5,
+          "rate": 0.2,
+          "ids": [
+            "qa_0069"
+          ]
+        },
+        "redundant_calls": {
+          "items_measured": 5,
+          "redundant_calls": 0,
+          "items_with_one": 0
+        },
+        "arg_validity": {
+          "lookup_calls": 6,
+          "ticker_ok": {
+            "n": 6,
+            "of": 6,
+            "rate": 1.0
+          },
+          "concept_present": {
+            "n": 6,
+            "of": 6,
+            "rate": 1.0
+          },
+          "concept_resolved": {
+            "n": 6,
+            "of": 6,
+            "rate": 1.0
+          },
+          "concept_returns_rows": {
+            "n": 6,
+            "of": 6,
+            "rate": 1.0
+          },
+          "fiscal_year_exact": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "fiscal_year_omitted": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          },
+          "fiscal_year_wrong": {
+            "n": 0,
+            "of": 0,
+            "rate": null
+          }
+        },
+        "model_calls": {
+          "agent_mean": 2.4,
+          "total_mean": 3.4
+        },
+        "terminal_failures": {
+          "n": 0,
+          "recursion_limit": 0
+        },
+        "latency_excluding_terminal_failures": {
+          "n": 5,
+          "p50_ms": 2858.4,
+          "p95_ms": 18901.8,
+          "mean_ms": 5872.0,
+          "p50_ms_linear": 2858.4,
+          "p95_ms_linear": 15693.7
+        },
+        "latency_including_terminal_failures": {
+          "n": 5,
+          "p50_ms": 2858.4,
+          "p95_ms": 18901.8,
+          "mean_ms": 5872.0,
+          "p50_ms_linear": 2858.4,
+          "p95_ms_linear": 15693.7
+        },
+        "cost_usd": {
+          "mean": 0.001587,
+          "total": 0.0079
+        },
+        "figure_primary": {
+          "n": 5,
+          "of": 5,
+          "rate": 1.0
+        },
+        "verification": {
+          "verified": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "qa_0001",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 32923.7,
+        "cost_usd": 0.001556,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0002",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2532.4,
+        "cost_usd": 0.001496,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0003",
+        "question_type": "single_hop",
+        "n_calls": 4,
+        "tools": {
+          "search_filings": 4
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 4,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 4,
+          "steps": 4,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 4,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 4,
+        "arg_checks": [],
+        "llm_calls": 6,
+        "agent_llm_calls": 5,
+        "latency_ms": 4909.4,
+        "cost_usd": 0.00355,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0004",
+        "question_type": "numerical",
+        "n_calls": 2,
+        "tools": {
+          "search_filings": 2
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 2,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 3045.3,
+        "cost_usd": 0.002263,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0005",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 2,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 3501.8,
+        "cost_usd": 0.002317,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0006",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 12485.2,
+        "cost_usd": 0.001307,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0007",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 2,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 3456.7,
+        "cost_usd": 0.002285,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0008",
+        "question_type": "single_hop",
+        "n_calls": 2,
+        "tools": {
+          "list_available_companies": 1,
+          "search_filings": 1
+        },
+        "by_tool": {
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "list_available_companies",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 4003.7,
+        "cost_usd": 0.002404,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": false,
+        "tool_set_ok": false,
+        "allowed_only_ok": false,
+        "disallowed": [
+          "list_available_companies"
+        ],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0009",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 1890.9,
+        "cost_usd": 0.001295,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0010",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2358.3,
+        "cost_usd": 0.001295,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0011",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 19536.2,
+        "cost_usd": 0.00131,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0012",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 2,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 3260.5,
+        "cost_usd": 0.002125,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0013",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2314.8,
+        "cost_usd": 0.001786,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0014",
+        "question_type": "single_hop",
+        "n_calls": 8,
+        "tools": {
+          "search_filings": 8
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 8,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 8,
+          "steps": 8,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 8,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 8,
+        "arg_checks": [],
+        "llm_calls": 10,
+        "agent_llm_calls": 9,
+        "latency_ms": 46521.4,
+        "cost_usd": 0.009759,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0015",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2752.0,
+        "cost_usd": 0.001509,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0016",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2591.7,
+        "cost_usd": 0.001517,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0017",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "search_filings": 3
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 3,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 3,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 3,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [],
+        "llm_calls": 5,
+        "agent_llm_calls": 4,
+        "latency_ms": 4402.3,
+        "cost_usd": 0.004076,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0018",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2065.3,
+        "cost_usd": 0.001306,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0019",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2803.3,
+        "cost_usd": 0.001405,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0020",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 4510.1,
+        "cost_usd": 0.001311,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0021",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 2,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 5009.3,
+        "cost_usd": 0.002486,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0022",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2645.8,
+        "cost_usd": 0.001334,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0023",
+        "question_type": "list",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2209.1,
+        "cost_usd": 0.00145,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0024",
+        "question_type": "list",
+        "n_calls": 9,
+        "tools": {
+          "search_filings": 9
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 9,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 9,
+          "steps": 9,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 8,
+        "more_calls_than_steps": true,
+        "redundant_calls": 1,
+        "n_calls_with_args": 9,
+        "arg_checks": [],
+        "llm_calls": 9,
+        "agent_llm_calls": 9,
+        "latency_ms": 41587.5,
+        "cost_usd": 0.009881,
+        "terminal_failure": "recursion_limit",
+        "recursion_limit_hit": true,
+        "verification_status": null,
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0025",
+        "question_type": "list",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 3028.1,
+        "cost_usd": 0.002017,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0026",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2016.3,
+        "cost_usd": 0.001502,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0027",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2874.2,
+        "cost_usd": 0.001551,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0028",
+        "question_type": "list",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 37167.4,
+        "cost_usd": 0.001356,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0029",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 3620.3,
+        "cost_usd": 0.00157,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0030",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2495.9,
+        "cost_usd": 0.001338,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0031",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2265.0,
+        "cost_usd": 0.001309,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0032",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2241.3,
+        "cost_usd": 0.001309,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0033",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2531.4,
+        "cost_usd": 0.001499,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0034",
+        "question_type": "numerical",
+        "n_calls": 4,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "search_filings": 1,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 4,
+          "steps": 3,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 3,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 4,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": false,
+            "concept_returns_rows": false,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": false,
+            "concept_returns_rows": false,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 5,
+        "agent_llm_calls": 4,
+        "latency_ms": 9431.2,
+        "cost_usd": 0.003096,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0035",
+        "question_type": "list",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2709.6,
+        "cost_usd": 0.001453,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0036",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2363.8,
+        "cost_usd": 0.001596,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0037",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 1843.6,
+        "cost_usd": 0.001454,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0038",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2946.5,
+        "cost_usd": 0.001576,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0039",
+        "question_type": "list",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 5861.4,
+        "cost_usd": 0.001432,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0040",
+        "question_type": "list",
+        "n_calls": 4,
+        "tools": {
+          "search_filings": 2,
+          "list_available_companies": 1,
+          "compare_companies": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 2,
+            "failed": 0
+          },
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "compare_companies": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 4,
+          "steps": 4,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 4,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 4,
+        "arg_checks": [],
+        "llm_calls": 6,
+        "agent_llm_calls": 5,
+        "latency_ms": 22646.6,
+        "cost_usd": 0.004025,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": false,
+        "allowed_only_ok": false,
+        "disallowed": [
+          "compare_companies",
+          "list_available_companies"
+        ],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0041",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 2,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 3684.1,
+        "cost_usd": 0.002344,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0042",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 10004.1,
+        "cost_usd": 0.00129,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0043",
+        "question_type": "numerical",
+        "n_calls": 2,
+        "tools": {
+          "lookup_financial_fact": 2
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 4999.7,
+        "cost_usd": 0.00151,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0044",
+        "question_type": "numerical",
+        "n_calls": 8,
+        "tools": {
+          "lookup_financial_fact": 1,
+          "search_filings": 7
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          },
+          "search_filings": {
+            "n": 7,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 8,
+          "steps": 8,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 8,
+        "more_calls_than_steps": false,
+        "redundant_calls": 2,
+        "n_calls_with_args": 8,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 10,
+        "agent_llm_calls": 9,
+        "latency_ms": 26919.8,
+        "cost_usd": 0.014231,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": false,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0045",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 10439.3,
+        "cost_usd": 0.001728,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0046",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2719.6,
+        "cost_usd": 0.001542,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0047",
+        "question_type": "multi_hop",
+        "n_calls": 2,
+        "tools": {
+          "search_filings": 2
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 2,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 4739.5,
+        "cost_usd": 0.002617,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0048",
+        "question_type": "single_hop",
+        "n_calls": 2,
+        "tools": {
+          "search_filings": 2
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 2,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 2855.3,
+        "cost_usd": 0.002351,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0049",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 20918.8,
+        "cost_usd": 0.001417,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0050",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 3021.1,
+        "cost_usd": 0.001696,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0051",
+        "question_type": "list",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2312.4,
+        "cost_usd": 0.001421,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0052",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2475.0,
+        "cost_usd": 0.00131,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0053",
+        "question_type": "numerical",
+        "n_calls": 3,
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          },
+          "compute_metric": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 2,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 3001.3,
+        "cost_usd": 0.002181,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0054",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 35805.0,
+        "cost_usd": 0.001303,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0055",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2324.8,
+        "cost_usd": 0.001303,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0056",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2617.3,
+        "cost_usd": 0.001306,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0057",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2562.6,
+        "cost_usd": 0.001474,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0058",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2618.1,
+        "cost_usd": 0.00148,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0059",
+        "question_type": "single_hop",
+        "n_calls": 1,
+        "tools": {
+          "search_filings": 1
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2698.1,
+        "cost_usd": 0.001853,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0060",
+        "question_type": "comparative",
+        "n_calls": 5,
+        "tools": {
+          "lookup_financial_fact": 5
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 5,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 5,
+          "steps": 1,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 5,
+          "batched": true,
+          "step_sizes": [
+            5
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 5,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 4184.4,
+        "cost_usd": 0.002523,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0061",
+        "question_type": "comparative",
+        "n_calls": 6,
+        "tools": {
+          "list_available_companies": 1,
+          "search_filings": 5
+        },
+        "by_tool": {
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "search_filings": {
+            "n": 5,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "list_available_companies",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 6,
+          "steps": 6,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 6,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 6,
+        "arg_checks": [],
+        "llm_calls": 8,
+        "agent_llm_calls": 7,
+        "latency_ms": 11044.3,
+        "cost_usd": 0.008819,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0062",
+        "question_type": "comparative",
+        "n_calls": 9,
+        "tools": {
+          "search_filings": 9
+        },
+        "by_tool": {
+          "search_filings": {
+            "n": 9,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "search_filings",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 9,
+          "steps": 9,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 8,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 9,
+        "arg_checks": [],
+        "llm_calls": 9,
+        "agent_llm_calls": 9,
+        "latency_ms": 9496.7,
+        "cost_usd": 0.010241,
+        "terminal_failure": "recursion_limit",
+        "recursion_limit_hit": true,
+        "verification_status": null,
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0063",
+        "question_type": "comparative",
+        "n_calls": 3,
+        "tools": {
+          "list_available_companies": 1,
+          "lookup_financial_fact": 2
+        },
+        "by_tool": {
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "list_available_companies",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 3,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 3,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 5,
+        "agent_llm_calls": 4,
+        "latency_ms": 43569.3,
+        "cost_usd": 0.002743,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0064",
+        "question_type": "negative",
+        "n_calls": 2,
+        "tools": {
+          "lookup_financial_fact": 1,
+          "search_filings": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          },
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": false,
+            "concept_returns_rows": false,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 34169.5,
+        "cost_usd": 0.002328,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0065",
+        "question_type": "negative",
+        "n_calls": 3,
+        "tools": {
+          "list_available_companies": 1,
+          "lookup_financial_fact": 1,
+          "search_filings": 1
+        },
+        "by_tool": {
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          },
+          "search_filings": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "list_available_companies",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 3,
+          "steps": 3,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 3,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 3,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 5,
+        "agent_llm_calls": 4,
+        "latency_ms": 4813.6,
+        "cost_usd": 0.00357,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": false,
+        "figure_primary": null,
+        "first_tool_ok": false,
+        "tool_set_ok": false,
+        "allowed_only_ok": false,
+        "disallowed": [
+          "list_available_companies"
+        ],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0066",
+        "question_type": "numerical",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": "exact"
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2632.1,
+        "cost_usd": 0.001334,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0067",
+        "question_type": "temporal",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2858.4,
+        "cost_usd": 0.001306,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0068",
+        "question_type": "temporal",
+        "n_calls": 2,
+        "tools": {
+          "list_available_companies": 1,
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "list_available_companies",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 18901.8,
+        "cost_usd": 0.001821,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0069",
+        "question_type": "temporal",
+        "n_calls": 2,
+        "tools": {
+          "lookup_financial_fact": 2
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 2,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 1,
+          "batched_steps": 1,
+          "calls_in_batched_steps": 2,
+          "batched": true,
+          "step_sizes": [
+            2
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": true,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          },
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2471.4,
+        "cost_usd": 0.00161,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0070",
+        "question_type": "temporal",
+        "n_calls": 1,
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "lookup_financial_fact",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 1,
+          "steps": 1,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1
+          ]
+        },
+        "steps_by_model_calls": 1,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 1,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 3,
+        "agent_llm_calls": 2,
+        "latency_ms": 2266.9,
+        "cost_usd": 0.001287,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      },
+      {
+        "id": "qa_0071",
+        "question_type": "temporal",
+        "n_calls": 2,
+        "tools": {
+          "list_available_companies": 1,
+          "lookup_financial_fact": 1
+        },
+        "by_tool": {
+          "list_available_companies": {
+            "n": 1,
+            "failed": 0
+          },
+          "lookup_financial_fact": {
+            "n": 1,
+            "failed": 0
+          }
+        },
+        "failed_calls": 0,
+        "first_tool": "list_available_companies",
+        "first_tool_method": "t0",
+        "batching": {
+          "method": "t0",
+          "n_calls": 2,
+          "steps": 2,
+          "batched_steps": 0,
+          "calls_in_batched_steps": 0,
+          "batched": false,
+          "step_sizes": [
+            1,
+            1
+          ]
+        },
+        "steps_by_model_calls": 2,
+        "more_calls_than_steps": false,
+        "redundant_calls": 0,
+        "n_calls_with_args": 2,
+        "arg_checks": [
+          {
+            "ticker_ok": true,
+            "concept_present": true,
+            "concept_resolved": true,
+            "concept_returns_rows": true,
+            "fiscal_year": null
+          }
+        ],
+        "llm_calls": 4,
+        "agent_llm_calls": 3,
+        "latency_ms": 2861.4,
+        "cost_usd": 0.00191,
+        "terminal_failure": null,
+        "recursion_limit_hit": false,
+        "verification_status": "verified",
+        "figure_applicable": true,
+        "figure_primary": true,
+        "first_tool_ok": true,
+        "tool_set_ok": true,
+        "allowed_only_ok": true,
+        "disallowed": [],
+        "missing_required": []
+      }
+    ],
+    "ids_without_a_tool_call_record": [],
+    "unlabelled_ids": []
+  }
+}

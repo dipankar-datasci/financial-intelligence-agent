@@ -1,0 +1,1099 @@
+{
+  "schema_version": 3,
+  "run_id": "smoke-dense-nogit",
+  "label": "smoke-dense",
+  "timestamp": "2027-01-01T06:36:23+00:00",
+  "git_commit": "nogit",
+  "git_dirty": false,
+  "config": {
+    "result_kind": "generation",
+    "schema_version": 3,
+    "context_granularity": "chunk",
+    "context_format": "chunk+provenance",
+    "agent_model": "gemini-3.1-flash-lite",
+    "agent_provider": "google",
+    "judge_model": "gemini-3.1-flash-lite",
+    "judge_provider": "google",
+    "judge_temperature_configured": 0.0,
+    "judge_temperature_note": "RAGAS overrides temperature to 0.3 for metrics that request n>1 generations (answer_relevancy, strictness=3); see ragas.llms.base.BaseRagasLLM.get_temperature. answer_relevancy is therefore NOT deterministic even with temperature=0 configured.",
+    "judge_bypass_n": true,
+    "judge_requests_per_second": 0.2,
+    "answer_relevancy_strictness": 3,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "k": 5,
+    "retrieval": {
+      "mode": "dense",
+      "k": 5,
+      "fetch_k": 25,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "sparse_weight": 1.0,
+      "rerank": false,
+      "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "ticker_filter": "none"
+    },
+    "prompt_version": "sha256:e96ec6393c90",
+    "tool_schema_version": "sha256:88e7a8918c7f",
+    "agent_batch_rule": "off",
+    "ragas_version": "0.4.3",
+    "ragas_seed": 42,
+    "ragas_max_workers": 2,
+    "agent_sleep_seconds": 5,
+    "agent_recursion_limit": 20,
+    "benchmark_file": "eval/benchmark_smoke.csv",
+    "benchmark_version": "sha256:71a40688bdff",
+    "benchmark_n": 5,
+    "benchmark_item_ids": [
+      "qa_0005",
+      "qa_0019",
+      "qa_0041",
+      "qa_0060",
+      "qa_0064"
+    ],
+    "metrics": [
+      "faithfulness",
+      "answer_relevancy",
+      "context_recall"
+    ],
+    "deterministic_metrics": [
+      "figure_recall",
+      "figure_exact_rate",
+      "figure_primary_rate",
+      "agent_hit_rate",
+      "agent_recall",
+      "grounded_rate",
+      "verified_rate"
+    ],
+    "figure_match_version": "4",
+    "price_table_date": "2026-09-27",
+    "verify_mode": "strict",
+    "contract_version": "da6f5bea0c8b",
+    "config_hash": "6fbbfadd8356"
+  },
+  "run_status": {
+    "complete": true,
+    "n_requested": 5,
+    "n_generated": 5,
+    "n_scored": 5,
+    "stopped_early": false,
+    "stop_reason": null,
+    "scores_error": null
+  },
+  "judge_diagnostics": {
+    "executor_failures": {},
+    "judge_calls": 30,
+    "judge_input_tokens": 21926,
+    "judge_output_tokens": 3433,
+    "judge_cost_usd": 0.010631
+  },
+  "metric_coverage": {
+    "faithfulness": {
+      "n_scored": 5,
+      "n_nan": 0,
+      "n_nan_terminal_failure": 0,
+      "n_nan_unexplained": 0,
+      "coverage": 1.0
+    },
+    "answer_relevancy": {
+      "n_scored": 5,
+      "n_nan": 0,
+      "n_nan_terminal_failure": 0,
+      "n_nan_unexplained": 0,
+      "coverage": 1.0
+    },
+    "context_recall": {
+      "n_scored": 5,
+      "n_nan": 0,
+      "n_nan_terminal_failure": 0,
+      "n_nan_unexplained": 0,
+      "coverage": 1.0
+    }
+  },
+  "aggregates": {
+    "overall": {
+      "n_items": 5,
+      "faithfulness": {
+        "mean": 1.0,
+        "mean_failures_as_zero": 1.0,
+        "n_scored": 5,
+        "n_nan": 0,
+        "n_terminal_failure": 0
+      },
+      "answer_relevancy": {
+        "mean": 0.9278,
+        "mean_failures_as_zero": 0.9278,
+        "n_scored": 5,
+        "n_nan": 0,
+        "n_terminal_failure": 0
+      },
+      "context_recall": {
+        "mean": 0.8,
+        "mean_failures_as_zero": 0.8,
+        "n_scored": 5,
+        "n_nan": 0,
+        "n_terminal_failure": 0
+      },
+      "deterministic": {
+        "n_figure_applicable": 4,
+        "figure_recall": 1.0,
+        "figure_exact_rate": 1.0,
+        "figure_primary_rate": 1.0,
+        "figure_primary_rate_draft": 1.0,
+        "n_labelled": 5,
+        "agent_hit_rate": 0.0,
+        "agent_recall": 0.0,
+        "agent_mrr": 0.0,
+        "n_searched": 1,
+        "agent_hit_rate_searched": 0.0,
+        "n_grounding_applicable": 4,
+        "grounded_rate": 1.0,
+        "grounded_figure_rate": 1.0,
+        "n_verified_applicable": 5,
+        "verified_rate": 1.0,
+        "repaired_rate": 0.0,
+        "refused_rate": 0.0,
+        "verification_failures": {}
+      },
+      "cost": {
+        "n_metered": 5,
+        "latency_ms_p50": 3684.1,
+        "latency_ms_p95": 34169.5,
+        "latency_ms_mean": 9668.6,
+        "input_tokens_mean": 6511,
+        "output_tokens_mean": 370,
+        "llm_calls_mean": 3.6,
+        "cost_usd_mean": 0.002183,
+        "cost_usd_total": 0.0109,
+        "tool_calls_mean": 2.8,
+        "tools_used_total": {
+          "compute_metric": 2,
+          "lookup_financial_fact": 11,
+          "search_filings": 1
+        }
+      }
+    },
+    "by_question_type": {
+      "numerical": {
+        "n_items": 3,
+        "faithfulness": {
+          "mean": 1.0,
+          "mean_failures_as_zero": 1.0,
+          "n_scored": 3,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "answer_relevancy": {
+          "mean": 0.9588,
+          "mean_failures_as_zero": 0.9588,
+          "n_scored": 3,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "context_recall": {
+          "mean": 1.0,
+          "mean_failures_as_zero": 1.0,
+          "n_scored": 3,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "deterministic": {
+          "n_figure_applicable": 3,
+          "figure_recall": 1.0,
+          "figure_exact_rate": 1.0,
+          "figure_primary_rate": 1.0,
+          "figure_primary_rate_draft": 1.0,
+          "n_labelled": 3,
+          "agent_hit_rate": 0.0,
+          "agent_recall": 0.0,
+          "agent_mrr": 0.0,
+          "n_searched": 0,
+          "agent_hit_rate_searched": null,
+          "n_grounding_applicable": 3,
+          "grounded_rate": 1.0,
+          "grounded_figure_rate": 1.0,
+          "n_verified_applicable": 3,
+          "verified_rate": 1.0,
+          "repaired_rate": 0.0,
+          "refused_rate": 0.0,
+          "verification_failures": {}
+        },
+        "cost": {
+          "n_metered": 3,
+          "latency_ms_p50": 3501.8,
+          "latency_ms_p95": 3684.1,
+          "latency_ms_mean": 3329.7,
+          "input_tokens_mean": 6394,
+          "output_tokens_mean": 282,
+          "llm_calls_mean": 3.67,
+          "cost_usd_mean": 0.002022,
+          "cost_usd_total": 0.0061,
+          "tool_calls_mean": 2.33,
+          "tools_used_total": {
+            "compute_metric": 2,
+            "lookup_financial_fact": 5
+          }
+        }
+      },
+      "comparative": {
+        "n_items": 1,
+        "faithfulness": {
+          "mean": 1.0,
+          "mean_failures_as_zero": 1.0,
+          "n_scored": 1,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "answer_relevancy": {
+          "mean": 0.7882,
+          "mean_failures_as_zero": 0.7882,
+          "n_scored": 1,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "context_recall": {
+          "mean": 1.0,
+          "mean_failures_as_zero": 1.0,
+          "n_scored": 1,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "deterministic": {
+          "n_figure_applicable": 1,
+          "figure_recall": 1.0,
+          "figure_exact_rate": 1.0,
+          "figure_primary_rate": 1.0,
+          "figure_primary_rate_draft": 1.0,
+          "n_labelled": 1,
+          "agent_hit_rate": 0.0,
+          "agent_recall": 0.0,
+          "agent_mrr": 0.0,
+          "n_searched": 0,
+          "agent_hit_rate_searched": null,
+          "n_grounding_applicable": 1,
+          "grounded_rate": 1.0,
+          "grounded_figure_rate": 1.0,
+          "n_verified_applicable": 1,
+          "verified_rate": 1.0,
+          "repaired_rate": 0.0,
+          "refused_rate": 0.0,
+          "verification_failures": {}
+        },
+        "cost": {
+          "n_metered": 1,
+          "latency_ms_p50": 4184.4,
+          "latency_ms_p95": 4184.4,
+          "latency_ms_mean": 4184.4,
+          "input_tokens_mean": 5730,
+          "output_tokens_mean": 727,
+          "llm_calls_mean": 3.0,
+          "cost_usd_mean": 0.002523,
+          "cost_usd_total": 0.0025,
+          "tool_calls_mean": 5.0,
+          "tools_used_total": {
+            "lookup_financial_fact": 5
+          }
+        }
+      },
+      "negative": {
+        "n_items": 1,
+        "faithfulness": {
+          "mean": 1.0,
+          "mean_failures_as_zero": 1.0,
+          "n_scored": 1,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "answer_relevancy": {
+          "mean": 0.9743,
+          "mean_failures_as_zero": 0.9743,
+          "n_scored": 1,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "context_recall": {
+          "mean": 0.0,
+          "mean_failures_as_zero": 0.0,
+          "n_scored": 1,
+          "n_nan": 0,
+          "n_terminal_failure": 0
+        },
+        "deterministic": {
+          "n_figure_applicable": 0,
+          "figure_recall": null,
+          "figure_exact_rate": null,
+          "figure_primary_rate": null,
+          "figure_primary_rate_draft": null,
+          "n_labelled": 1,
+          "agent_hit_rate": 0.0,
+          "agent_recall": 0.0,
+          "agent_mrr": 0.0,
+          "n_searched": 1,
+          "agent_hit_rate_searched": 0.0,
+          "n_grounding_applicable": 0,
+          "grounded_rate": null,
+          "grounded_figure_rate": null,
+          "n_verified_applicable": 1,
+          "verified_rate": 1.0,
+          "repaired_rate": 0.0,
+          "refused_rate": 0.0,
+          "verification_failures": {}
+        },
+        "cost": {
+          "n_metered": 1,
+          "latency_ms_p50": 34169.5,
+          "latency_ms_p95": 34169.5,
+          "latency_ms_mean": 34169.5,
+          "input_tokens_mean": 7644,
+          "output_tokens_mean": 278,
+          "llm_calls_mean": 4.0,
+          "cost_usd_mean": 0.002328,
+          "cost_usd_total": 0.0023,
+          "tool_calls_mean": 2.0,
+          "tools_used_total": {
+            "lookup_financial_fact": 1,
+            "search_filings": 1
+          }
+        }
+      }
+    }
+  },
+  "aggregates_withheld_reason": null,
+  "results": [
+    {
+      "id": "qa_0005",
+      "question_type": "numerical",
+      "ticker": "AAPL",
+      "section": "mdna",
+      "difficulty": "medium",
+      "requires_table": "True",
+      "question": "What were Apple's total net sales for fiscal 2025, and what was the year-over-year percentage change?",
+      "ground_truth": "Total net sales were $416,161 million in fiscal 2025, a 6% increase from $391,035 million in fiscal 2024.",
+      "answer": "Apple's total net sales for fiscal 2025 were $416,161 million. This represents a year-over-year increase of 6.43% compared to fiscal 2024, when total net sales were $391,035 million.",
+      "observations": [
+        "XBRL facts for AAPL: 'total net sales' resolved by synonym to us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; fiscal year 2025.\n\n[1] ticker=AAPL  fact_id=10\n    us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2024-09-29 to 2025-09-27) | $416,161 million | consolidated | tagged \"416,161\" x10^6 iso4217:USD | source: AAPL 10-K inline XBRL",
+        "XBRL facts for AAPL: 'total net sales' resolved by synonym to us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; fiscal year 2024.\n\n[1] ticker=AAPL  fact_id=11\n    us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2024 (2023-10-01 to 2024-09-28) | $391,035 million | consolidated | tagged \"391,035\" x10^6 iso4217:USD | source: AAPL 10-K inline XBRL",
+        "[1] calc=pct_change\n    (a - b) / b * 100 with a=416,161, b=391,035 = 6.43"
+      ],
+      "n_observations": 3,
+      "contexts": [
+        "[AAPL 10-K, XBRL fact 10] us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2024-09-29 to 2025-09-27) | $416,161 million | consolidated | tagged \"416,161\" x10^6 iso4217:USD | source: AAPL 10-K inline XBRL",
+        "[AAPL 10-K, XBRL fact 11] us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2024 (2023-10-01 to 2024-09-28) | $391,035 million | consolidated | tagged \"391,035\" x10^6 iso4217:USD | source: AAPL 10-K inline XBRL",
+        "[calculator pct_change] (a - b) / b * 100 with a=416,161, b=391,035 = 6.43"
+      ],
+      "n_contexts": 3,
+      "retrieved_chunk_ids": [],
+      "n_agent_messages": 7,
+      "terminal_failure": null,
+      "recursion_limit_hit": false,
+      "agent_model": "gemini-3.1-flash-lite",
+      "agent_provider": "google",
+      "k": 5,
+      "prompt_version": "sha256:e96ec6393c90",
+      "generated_at": "2027-01-01T06:30:03+00:00",
+      "error": null,
+      "latency_ms": 3501.8,
+      "llm_calls": 4,
+      "input_tokens": 7263,
+      "output_tokens": 334,
+      "cost_usd": 0.002317,
+      "tools_used": {
+        "lookup_financial_fact": 2,
+        "compute_metric": 1
+      },
+      "tool_ms_total": 521.6,
+      "trace_id": "01a2cff0-e388-777a-9b63-867a1c16be2f",
+      "finish_reason": "STOP",
+      "final_content_type": "list",
+      "answer_is_empty": false,
+      "meter": {
+        "trace_id": "01a2cff0-e388-777a-9b63-867a1c16be2f",
+        "model": "gemini-3.1-flash-lite",
+        "latency_ms": 3501.8,
+        "llm_calls": 4,
+        "input_tokens": 7263,
+        "output_tokens": 334,
+        "total_tokens": 7597,
+        "cost_usd": 0.002317,
+        "tool_calls": [
+          {
+            "name": "lookup_financial_fact",
+            "ms": 243.3,
+            "error": false,
+            "args": {
+              "ticker": "AAPL",
+              "concept": "total net sales",
+              "fiscal_year": 2024
+            },
+            "t0_ms": 808.8
+          },
+          {
+            "name": "lookup_financial_fact",
+            "ms": 277.4,
+            "error": false,
+            "args": {
+              "ticker": "AAPL",
+              "fiscal_year": 2025,
+              "concept": "total net sales"
+            },
+            "t0_ms": 776.0
+          },
+          {
+            "name": "compute_metric",
+            "ms": 0.9,
+            "error": false,
+            "args": {
+              "b": 391035,
+              "operation": "pct_change",
+              "a": 416161
+            },
+            "t0_ms": 1808.6
+          }
+        ],
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "tool_ms_total": 521.6
+      },
+      "draft_answer": "Apple's total net sales for fiscal 2025 were $416,161 million. This represents a year-over-year increase of 6.43% compared to fiscal 2024, when total net sales were $391,035 million.",
+      "verification": {
+        "status": "verified",
+        "mode": "strict",
+        "n_claims": 2,
+        "n_figures": 3,
+        "n_supported": 3,
+        "failures": [],
+        "cited": [
+          "AAPL_10K_fact_10",
+          "AAPL_10K_fact_11",
+          "calc_pct_change"
+        ],
+        "not_disclosed": false,
+        "attempts": 1,
+        "repaired": false,
+        "error": null,
+        "contract_version": "da6f5bea0c8b"
+      },
+      "figure": {
+        "applicable": true,
+        "n_expected": 5,
+        "n_found": 5,
+        "figure_recall": 1.0,
+        "figure_exact": true,
+        "primary": "$416,161 million",
+        "figure_primary": true,
+        "missing": []
+      },
+      "figure_draft": null,
+      "grounding": {
+        "applicable": true,
+        "n_figures": 3,
+        "n_grounded": 3,
+        "grounded": true,
+        "ungrounded": []
+      },
+      "agent_retrieval": {
+        "labelled": true,
+        "n_groups": 1,
+        "hit": false,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "first_rank": null
+      },
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9495232609827658,
+        "context_recall": 1.0
+      },
+      "judge_model": "gemini-3.1-flash-lite",
+      "judge_provider": "google",
+      "scored_at": "2027-01-01T06:36:23+00:00"
+    },
+    {
+      "id": "qa_0019",
+      "question_type": "numerical",
+      "ticker": "AMZN",
+      "section": "financials",
+      "difficulty": "medium",
+      "requires_table": "True",
+      "question": "What was AWS's net sales in 2025?",
+      "ground_truth": "$128,725 million",
+      "answer": "AWS's net sales for fiscal year 2025 were $128,725 million.",
+      "observations": [
+        "XBRL facts for AMZN: 'net sales' resolved by synonym to us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; fiscal year 2025.\n\n[1] ticker=AMZN  fact_id=2090\n    us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2025-01-01 to 2025-12-31) | $128,725 million | StatementBusinessSegments=AmazonWebServicesSegment | tagged \"128,725\" x10^6 iso4217:USD | source: AMZN 10-K inline XBRL\n\n[2] ticker=AMZN  fact_id=2114\n    us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2025-01-01 to 2025-12-31) | $128,725 million | ProductOrService=AmazonWebServices | tagged \"128,725\" x10^6 iso4217:USD | source: AMZN 10-K inline XBRL"
+      ],
+      "n_observations": 1,
+      "contexts": [
+        "[AMZN 10-K, XBRL fact 2090] us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2025-01-01 to 2025-12-31) | $128,725 million | StatementBusinessSegments=AmazonWebServicesSegment | tagged \"128,725\" x10^6 iso4217:USD | source: AMZN 10-K inline XBRL",
+        "[AMZN 10-K, XBRL fact 2114] us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2025-01-01 to 2025-12-31) | $128,725 million | ProductOrService=AmazonWebServices | tagged \"128,725\" x10^6 iso4217:USD | source: AMZN 10-K inline XBRL"
+      ],
+      "n_contexts": 2,
+      "retrieved_chunk_ids": [],
+      "n_agent_messages": 4,
+      "terminal_failure": null,
+      "recursion_limit_hit": false,
+      "agent_model": "gemini-3.1-flash-lite",
+      "agent_provider": "google",
+      "k": 5,
+      "prompt_version": "sha256:e96ec6393c90",
+      "generated_at": "2027-01-01T06:30:11+00:00",
+      "error": null,
+      "latency_ms": 2803.3,
+      "llm_calls": 3,
+      "input_tokens": 4629,
+      "output_tokens": 165,
+      "cost_usd": 0.001405,
+      "tools_used": {
+        "lookup_financial_fact": 1
+      },
+      "tool_ms_total": 13.4,
+      "trace_id": "01a2cff1-0517-742d-969d-7026dc19cc1e",
+      "finish_reason": "STOP",
+      "final_content_type": "list",
+      "answer_is_empty": false,
+      "meter": {
+        "trace_id": "01a2cff1-0517-742d-969d-7026dc19cc1e",
+        "model": "gemini-3.1-flash-lite",
+        "latency_ms": 2803.3,
+        "llm_calls": 3,
+        "input_tokens": 4629,
+        "output_tokens": 165,
+        "total_tokens": 4794,
+        "cost_usd": 0.001405,
+        "tool_calls": [
+          {
+            "name": "lookup_financial_fact",
+            "ms": 13.4,
+            "error": false,
+            "args": {
+              "segment": "AWS",
+              "fiscal_year": 2025,
+              "concept": "net sales",
+              "ticker": "AMZN"
+            },
+            "t0_ms": 1095.0
+          }
+        ],
+        "tools": {
+          "lookup_financial_fact": 1
+        },
+        "tool_ms_total": 13.4
+      },
+      "draft_answer": "AWS's net sales for fiscal year 2025 were $128,725 million.",
+      "verification": {
+        "status": "verified",
+        "mode": "strict",
+        "n_claims": 1,
+        "n_figures": 1,
+        "n_supported": 1,
+        "failures": [],
+        "cited": [
+          "AMZN_10K_fact_2090",
+          "AMZN_10K_fact_2114"
+        ],
+        "not_disclosed": false,
+        "attempts": 1,
+        "repaired": false,
+        "error": null,
+        "contract_version": "da6f5bea0c8b"
+      },
+      "figure": {
+        "applicable": true,
+        "n_expected": 1,
+        "n_found": 1,
+        "figure_recall": 1.0,
+        "figure_exact": true,
+        "primary": "$128,725 million",
+        "figure_primary": true,
+        "missing": []
+      },
+      "figure_draft": null,
+      "grounding": {
+        "applicable": true,
+        "n_figures": 1,
+        "n_grounded": 1,
+        "grounded": true,
+        "ungrounded": []
+      },
+      "agent_retrieval": {
+        "labelled": true,
+        "n_groups": 1,
+        "hit": false,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "first_rank": null
+      },
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.950601951693692,
+        "context_recall": 1.0
+      },
+      "judge_model": "gemini-3.1-flash-lite",
+      "judge_provider": "google",
+      "scored_at": "2027-01-01T06:36:23+00:00"
+    },
+    {
+      "id": "qa_0041",
+      "question_type": "numerical",
+      "ticker": "META",
+      "section": "mdna",
+      "difficulty": "medium",
+      "requires_table": "False",
+      "question": "What was Meta's total revenue for the year ended December 31, 2025, and how did it change versus 2024?",
+      "ground_truth": "Total revenue for 2025 was $200.97 billion, an increase of 22% compared to 2024.",
+      "answer": "Meta's total revenue for the year ended December 31, 2025, was $200,966 million. This represents a 22.17% increase compared to the $164,501 million reported for the year ended December 31, 2024.",
+      "observations": [
+        "XBRL facts for META: 'total revenue' resolved by synonym to us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; fiscal year 2025.\n\n[1] ticker=META  fact_id=3787\n    us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2025-01-01 to 2025-12-31) | $200,966 million | consolidated | tagged \"200,966\" x10^6 iso4217:USD | source: META 10-K inline XBRL",
+        "XBRL facts for META: 'total revenue' resolved by synonym to us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; fiscal year 2024.\n\n[1] ticker=META  fact_id=3788\n    us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2024 (2024-01-01 to 2024-12-31) | $164,501 million | consolidated | tagged \"164,501\" x10^6 iso4217:USD | source: META 10-K inline XBRL",
+        "[1] calc=pct_change\n    (a - b) / b * 100 with a=200,966, b=164,501 = 22.17"
+      ],
+      "n_observations": 3,
+      "contexts": [
+        "[META 10-K, XBRL fact 3787] us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2025 (2025-01-01 to 2025-12-31) | $200,966 million | consolidated | tagged \"200,966\" x10^6 iso4217:USD | source: META 10-K inline XBRL",
+        "[META 10-K, XBRL fact 3788] us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | FY2024 (2024-01-01 to 2024-12-31) | $164,501 million | consolidated | tagged \"164,501\" x10^6 iso4217:USD | source: META 10-K inline XBRL",
+        "[calculator pct_change] (a - b) / b * 100 with a=200,966, b=164,501 = 22.17"
+      ],
+      "n_contexts": 3,
+      "retrieved_chunk_ids": [],
+      "n_agent_messages": 7,
+      "terminal_failure": null,
+      "recursion_limit_hit": false,
+      "agent_model": "gemini-3.1-flash-lite",
+      "agent_provider": "google",
+      "k": 5,
+      "prompt_version": "sha256:e96ec6393c90",
+      "generated_at": "2027-01-01T06:30:20+00:00",
+      "error": null,
+      "latency_ms": 3684.1,
+      "llm_calls": 4,
+      "input_tokens": 7289,
+      "output_tokens": 348,
+      "cost_usd": 0.002344,
+      "tools_used": {
+        "lookup_financial_fact": 2,
+        "compute_metric": 1
+      },
+      "tool_ms_total": 32.4,
+      "trace_id": "01a2cff1-23ee-7127-80ba-795c8cf494a4",
+      "finish_reason": "STOP",
+      "final_content_type": "list",
+      "answer_is_empty": false,
+      "meter": {
+        "trace_id": "01a2cff1-23ee-7127-80ba-795c8cf494a4",
+        "model": "gemini-3.1-flash-lite",
+        "latency_ms": 3684.1,
+        "llm_calls": 4,
+        "input_tokens": 7289,
+        "output_tokens": 348,
+        "total_tokens": 7637,
+        "cost_usd": 0.002344,
+        "tool_calls": [
+          {
+            "name": "lookup_financial_fact",
+            "ms": 11.4,
+            "error": false,
+            "args": {
+              "ticker": "META",
+              "concept": "total revenue",
+              "fiscal_year": 2024
+            },
+            "t0_ms": 747.2
+          },
+          {
+            "name": "lookup_financial_fact",
+            "ms": 17.3,
+            "error": false,
+            "args": {
+              "concept": "total revenue",
+              "ticker": "META",
+              "fiscal_year": 2025
+            },
+            "t0_ms": 742.9
+          },
+          {
+            "name": "compute_metric",
+            "ms": 3.7,
+            "error": false,
+            "args": {
+              "operation": "pct_change",
+              "b": 164501,
+              "a": 200966
+            },
+            "t0_ms": 1637.8
+          }
+        ],
+        "tools": {
+          "lookup_financial_fact": 2,
+          "compute_metric": 1
+        },
+        "tool_ms_total": 32.4
+      },
+      "draft_answer": "Meta's total revenue for the year ended December 31, 2025, was $200,966 million. This represents a 22.17% increase compared to the $164,501 million reported for the year ended December 31, 2024.",
+      "verification": {
+        "status": "verified",
+        "mode": "strict",
+        "n_claims": 2,
+        "n_figures": 3,
+        "n_supported": 3,
+        "failures": [],
+        "cited": [
+          "META_10K_fact_3787",
+          "META_10K_fact_3788",
+          "calc_pct_change"
+        ],
+        "not_disclosed": false,
+        "attempts": 1,
+        "repaired": false,
+        "error": null,
+        "contract_version": "da6f5bea0c8b"
+      },
+      "figure": {
+        "applicable": true,
+        "n_expected": 4,
+        "n_found": 4,
+        "figure_recall": 1.0,
+        "figure_exact": true,
+        "primary": "$200.97 billion",
+        "figure_primary": true,
+        "missing": []
+      },
+      "figure_draft": null,
+      "grounding": {
+        "applicable": true,
+        "n_figures": 3,
+        "n_grounded": 3,
+        "grounded": true,
+        "ungrounded": []
+      },
+      "agent_retrieval": {
+        "labelled": true,
+        "n_groups": 1,
+        "hit": false,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "first_rank": null
+      },
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9763775120160617,
+        "context_recall": 1.0
+      },
+      "judge_model": "gemini-3.1-flash-lite",
+      "judge_provider": "google",
+      "scored_at": "2027-01-01T06:36:23+00:00"
+    },
+    {
+      "id": "qa_0060",
+      "question_type": "comparative",
+      "ticker": "",
+      "section": "financials",
+      "difficulty": "hard",
+      "requires_table": "False",
+      "question": "Which company among Apple, Amazon, Alphabet, Meta, and Microsoft reported the highest net income in its most recent fiscal year according to these 10-K filings?",
+      "ground_truth": "Microsoft, with net income of $133,749 million for fiscal year 2026.",
+      "answer": "Microsoft reported the highest net income among the companies listed in its most recent fiscal year, with a net income of $133,749 million for fiscal year 2026.\n\nThe net income figures for the most recent fiscal years are as follows:\n\n*   **Microsoft:** $133,749 million (fiscal year 2026)\n*   **Apple:** $132,175 million (fiscal year 2026)\n*   **Alphabet:** $132,170 million (fiscal year 2025)\n*   **Amazon:** $77,670 million (fiscal year 2025)\n*   **Meta:** $60,458 million (fiscal year 2025)",
+      "observations": [
+        "XBRL facts for AAPL: 'net income' resolved by synonym to us-gaap:NetIncomeLoss; fiscal year 2026 (the most recent fiscal year in the filing; pass fiscal_year for another).\n\n[1] ticker=AAPL  fact_id=45\n    us-gaap:NetIncomeLoss | FY2026 (2025-09-28 to 2026-09-26) | $132,175 million | consolidated | tagged \"132,175\" x10^6 iso4217:USD | source: AAPL 10-K inline XBRL",
+        "XBRL facts for AMZN: 'net income' resolved by synonym to us-gaap:NetIncomeLoss; fiscal year 2025 (the most recent fiscal year in the filing; pass fiscal_year for another).\n\n[1] ticker=AMZN  fact_id=972\n    us-gaap:NetIncomeLoss | FY2025 (2025-01-01 to 2025-12-31) | $77,670 million | consolidated | tagged \"77,670\" x10^6 iso4217:USD | source: AMZN 10-K inline XBRL",
+        "XBRL facts for GOOGL: 'net income' resolved by synonym to us-gaap:NetIncomeLoss; fiscal year 2025 (the most recent fiscal year in the filing; pass fiscal_year for another).\n\n[1] ticker=GOOGL  fact_id=2341\n    us-gaap:NetIncomeLoss | FY2025 (2025-01-01 to 2025-12-31) | $132,170 million | consolidated | tagged \"132,170\" x10^6 iso4217:USD | source: GOOGL 10-K inline XBRL",
+        "XBRL facts for META: 'net income' resolved by synonym to us-gaap:NetIncomeLoss; fiscal year 2025 (the most recent fiscal year in the filing; pass fiscal_year for another).\n\n[1] ticker=META  fact_id=3817\n    us-gaap:NetIncomeLoss | FY2025 (2025-01-01 to 2025-12-31) | $60,458 million | consolidated | tagged \"60,458\" x10^6 iso4217:USD | source: META 10-K inline XBRL",
+        "XBRL facts for MSFT: 'net income' resolved by synonym to us-gaap:NetIncomeLoss; fiscal year 2026 (the most recent fiscal year in the filing; pass fiscal_year for another).\n\n[1] ticker=MSFT  fact_id=4793\n    us-gaap:NetIncomeLoss | FY2026 (2025-07-01 to 2026-06-30) | $133,749 million | consolidated | tagged \"133,749\" x10^6 iso4217:USD | source: MSFT 10-K inline XBRL"
+      ],
+      "n_observations": 5,
+      "contexts": [
+        "[AAPL 10-K, XBRL fact 45] us-gaap:NetIncomeLoss | FY2026 (2025-09-28 to 2026-09-26) | $132,175 million | consolidated | tagged \"132,175\" x10^6 iso4217:USD | source: AAPL 10-K inline XBRL",
+        "[AMZN 10-K, XBRL fact 972] us-gaap:NetIncomeLoss | FY2025 (2025-01-01 to 2025-12-31) | $77,670 million | consolidated | tagged \"77,670\" x10^6 iso4217:USD | source: AMZN 10-K inline XBRL",
+        "[GOOGL 10-K, XBRL fact 2341] us-gaap:NetIncomeLoss | FY2025 (2025-01-01 to 2025-12-31) | $132,170 million | consolidated | tagged \"132,170\" x10^6 iso4217:USD | source: GOOGL 10-K inline XBRL",
+        "[META 10-K, XBRL fact 3817] us-gaap:NetIncomeLoss | FY2025 (2025-01-01 to 2025-12-31) | $60,458 million | consolidated | tagged \"60,458\" x10^6 iso4217:USD | source: META 10-K inline XBRL",
+        "[MSFT 10-K, XBRL fact 4793] us-gaap:NetIncomeLoss | FY2026 (2025-07-01 to 2026-06-30) | $133,749 million | consolidated | tagged \"133,749\" x10^6 iso4217:USD | source: MSFT 10-K inline XBRL"
+      ],
+      "n_contexts": 5,
+      "retrieved_chunk_ids": [],
+      "n_agent_messages": 8,
+      "terminal_failure": null,
+      "recursion_limit_hit": false,
+      "agent_model": "gemini-3.1-flash-lite",
+      "agent_provider": "google",
+      "k": 5,
+      "prompt_version": "sha256:e96ec6393c90",
+      "generated_at": "2027-01-01T06:30:29+00:00",
+      "error": null,
+      "latency_ms": 4184.4,
+      "llm_calls": 3,
+      "input_tokens": 5730,
+      "output_tokens": 727,
+      "cost_usd": 0.002523,
+      "tools_used": {
+        "lookup_financial_fact": 5
+      },
+      "tool_ms_total": 277.9,
+      "trace_id": "01a2cff1-4615-74b6-a1d9-b85f9c845d92",
+      "finish_reason": "STOP",
+      "final_content_type": "list",
+      "answer_is_empty": false,
+      "meter": {
+        "trace_id": "01a2cff1-4615-74b6-a1d9-b85f9c845d92",
+        "model": "gemini-3.1-flash-lite",
+        "latency_ms": 4184.4,
+        "llm_calls": 3,
+        "input_tokens": 5730,
+        "output_tokens": 727,
+        "total_tokens": 6457,
+        "cost_usd": 0.002523,
+        "tool_calls": [
+          {
+            "name": "lookup_financial_fact",
+            "ms": 57.4,
+            "error": false,
+            "args": {
+              "ticker": "AAPL",
+              "concept": "net income"
+            },
+            "t0_ms": 1615.9
+          },
+          {
+            "name": "lookup_financial_fact",
+            "ms": 60.3,
+            "error": false,
+            "args": {
+              "ticker": "AMZN",
+              "concept": "net income"
+            },
+            "t0_ms": 1627.3
+          },
+          {
+            "name": "lookup_financial_fact",
+            "ms": 52.9,
+            "error": false,
+            "args": {
+              "concept": "net income",
+              "ticker": "META"
+            },
+            "t0_ms": 1639.7
+          },
+          {
+            "name": "lookup_financial_fact",
+            "ms": 58.9,
+            "error": false,
+            "args": {
+              "ticker": "GOOGL",
+              "concept": "net income"
+            },
+            "t0_ms": 1634.5
+          },
+          {
+            "name": "lookup_financial_fact",
+            "ms": 48.4,
+            "error": false,
+            "args": {
+              "concept": "net income",
+              "ticker": "MSFT"
+            },
+            "t0_ms": 1647.4
+          }
+        ],
+        "tools": {
+          "lookup_financial_fact": 5
+        },
+        "tool_ms_total": 277.9
+      },
+      "draft_answer": "Microsoft reported the highest net income among the companies listed in its most recent fiscal year, with a net income of $133,749 million for fiscal year 2026.\n\nThe net income figures for the most recent fiscal years are as follows:\n\n*   **Microsoft:** $133,749 million (fiscal year 2026)\n*   **Apple:** $132,175 million (fiscal year 2026)\n*   **Alphabet:** $132,170 million (fiscal year 2025)\n*   **Amazon:** $77,670 million (fiscal year 2025)\n*   **Meta:** $60,458 million (fiscal year 2025)",
+      "verification": {
+        "status": "verified",
+        "mode": "strict",
+        "n_claims": 7,
+        "n_figures": 6,
+        "n_supported": 6,
+        "failures": [],
+        "cited": [
+          "AAPL_10K_fact_45",
+          "AMZN_10K_fact_972",
+          "GOOGL_10K_fact_2341",
+          "META_10K_fact_3817",
+          "MSFT_10K_fact_4793"
+        ],
+        "not_disclosed": false,
+        "attempts": 1,
+        "repaired": false,
+        "error": null,
+        "contract_version": "da6f5bea0c8b"
+      },
+      "figure": {
+        "applicable": true,
+        "n_expected": 2,
+        "n_found": 2,
+        "figure_recall": 1.0,
+        "figure_exact": true,
+        "primary": "$133,749 million",
+        "figure_primary": true,
+        "missing": []
+      },
+      "figure_draft": null,
+      "grounding": {
+        "applicable": true,
+        "n_figures": 6,
+        "n_grounded": 6,
+        "grounded": true,
+        "ungrounded": []
+      },
+      "agent_retrieval": {
+        "labelled": true,
+        "n_groups": 5,
+        "hit": false,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "first_rank": null
+      },
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7881802720786967,
+        "context_recall": 1.0
+      },
+      "judge_model": "gemini-3.1-flash-lite",
+      "judge_provider": "google",
+      "scored_at": "2027-01-01T06:36:23+00:00"
+    },
+    {
+      "id": "qa_0064",
+      "question_type": "negative",
+      "ticker": "AAPL",
+      "section": "mdna",
+      "difficulty": "hard",
+      "requires_table": "False",
+      "question": "What was Apple's revenue from the Vision Pro product line in fiscal 2025, as reported in its 10-K?",
+      "ground_truth": "The 10-K does not disclose a separate revenue figure for the Vision Pro product line; Apple reports Wearables, Home and Accessories as a combined category.",
+      "answer": "Apple's 10-K filing does not provide a specific revenue figure for the Vision Pro product line for fiscal year 2025. The company's financial reporting for net sales is disaggregated by product categories such as iPhone, but it does not break out revenue for the Vision Pro.",
+      "observations": [
+        "No XBRL concept matches 'Vision Pro revenue' for AAPL. Try a standard line item (revenue, net income, operating income, gross profit, diluted EPS, total assets, operating cash flow, capital expenditures) or a segment name, or search the filing text.",
+        "[1] ticker=AAPL  chunk_idx=356\n    Product, Service and Software Announcements The Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2026 included the following: First Quarter 2026: • 14-inch MacBook Pro • iPad Pro • Apple Vision Pro Second Quarter 2026: • iPad Air • iPhone 17e • MacBook Neo, MacBook Air and MacBook Pro • AirPods Max 2 Third Quarter 2026: • iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27 • Siri\n\n[2] ticker=AAPL  chunk_idx=376\n    Selling, General and Administrative Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate. Apple Inc. | 2026 Form 10-K | 27 Provision for Income Taxes Provision for income taxes and effective tax rate for 2026, 2025 and 2024 were as follows (dollars in millions): 2026 2025 2024 Provision for income taxes $ 27,062 $ 20,719 $ 29,749 Effective tax rate 17.0 % 15.\n\n[3] ticker=AAPL  chunk_idx=452\n    Apple Inc. | 2026 Form 10-K | 38 The following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2026, 2025 and 2024 (in millions): 2026 2025 2024 iPhone $ 254,098\n\n[4] ticker=META  chunk_idx=789\n    Executive Overview of Full Year 2025 Results Our mission is to build the future of human connection and the technology that makes it possible. Our financial results and key Family metrics for 2025 are set forth below. Total revenue for 2025 was $200.97 billion, an increase of 22% compared to 2024, due to an increase in advertising revenue. Ad impressions delivered across our Family of Apps in 2025 increased 12% year-over-year, and our average price per ad increased 9% year-over-year.\n\n[5] ticker=AAPL  chunk_idx=138\n    Apple Inc. | 2026 Form 10-K | 8 Future operating results depend upon the Company’s ability to obtain components, compute capacity and storage resources in sufficient quantities and on commercially reasonable terms."
+      ],
+      "n_observations": 2,
+      "contexts": [
+        "[AAPL 10-K, chunk 356] Product, Service and Software Announcements The Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2026 included the following: First Quarter 2026: • 14-inch MacBook Pro • iPad Pro • Apple Vision Pro Second Quarter 2026: • iPad Air • iPhone 17e • MacBook Neo, MacBook Air and MacBook Pro • AirPods Max 2 Third Quarter 2026: • iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27 • Siri",
+        "[AAPL 10-K, chunk 376] Selling, General and Administrative Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate. Apple Inc. | 2026 Form 10-K | 27 Provision for Income Taxes Provision for income taxes and effective tax rate for 2026, 2025 and 2024 were as follows (dollars in millions): 2026 2025 2024 Provision for income taxes $ 27,062 $ 20,719 $ 29,749 Effective tax rate 17.0 % 15.",
+        "[AAPL 10-K, chunk 452] Apple Inc. | 2026 Form 10-K | 38 The following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2026, 2025 and 2024 (in millions): 2026 2025 2024 iPhone $ 254,098",
+        "[META 10-K, chunk 789] Executive Overview of Full Year 2025 Results Our mission is to build the future of human connection and the technology that makes it possible. Our financial results and key Family metrics for 2025 are set forth below. Total revenue for 2025 was $200.97 billion, an increase of 22% compared to 2024, due to an increase in advertising revenue. Ad impressions delivered across our Family of Apps in 2025 increased 12% year-over-year, and our average price per ad increased 9% year-over-year.",
+        "[AAPL 10-K, chunk 138] Apple Inc. | 2026 Form 10-K | 8 Future operating results depend upon the Company’s ability to obtain components, compute capacity and storage resources in sufficient quantities and on commercially reasonable terms."
+      ],
+      "n_contexts": 5,
+      "retrieved_chunk_ids": [
+        "AAPL_10K_chunk_356",
+        "AAPL_10K_chunk_376",
+        "AAPL_10K_chunk_452",
+        "META_10K_chunk_789",
+        "AAPL_10K_chunk_138"
+      ],
+      "n_agent_messages": 6,
+      "terminal_failure": null,
+      "recursion_limit_hit": false,
+      "agent_model": "gemini-3.1-flash-lite",
+      "agent_provider": "google",
+      "k": 5,
+      "prompt_version": "sha256:e96ec6393c90",
+      "generated_at": "2027-01-01T06:31:09+00:00",
+      "error": null,
+      "latency_ms": 34169.5,
+      "llm_calls": 4,
+      "input_tokens": 7644,
+      "output_tokens": 278,
+      "cost_usd": 0.002328,
+      "tools_used": {
+        "lookup_financial_fact": 1,
+        "search_filings": 1
+      },
+      "tool_ms_total": 30712.8,
+      "trace_id": "01a2cff1-6a52-7488-96a2-273798ec0710",
+      "finish_reason": "STOP",
+      "final_content_type": "list",
+      "answer_is_empty": false,
+      "meter": {
+        "trace_id": "01a2cff1-6a52-7488-96a2-273798ec0710",
+        "model": "gemini-3.1-flash-lite",
+        "latency_ms": 34169.5,
+        "llm_calls": 4,
+        "input_tokens": 7644,
+        "output_tokens": 278,
+        "total_tokens": 7922,
+        "cost_usd": 0.002328,
+        "tool_calls": [
+          {
+            "name": "lookup_financial_fact",
+            "ms": 3.0,
+            "error": false,
+            "args": {
+              "fiscal_year": 2025,
+              "concept": "Vision Pro revenue",
+              "ticker": "AAPL"
+            },
+            "t0_ms": 600.3
+          },
+          {
+            "name": "search_filings",
+            "ms": 30709.8,
+            "error": false,
+            "args": {
+              "query": "Apple Vision Pro revenue fiscal 2025"
+            },
+            "t0_ms": 1517.1
+          }
+        ],
+        "tools": {
+          "lookup_financial_fact": 1,
+          "search_filings": 1
+        },
+        "tool_ms_total": 30712.8
+      },
+      "draft_answer": "Apple's 10-K filing does not provide a specific revenue figure for the Vision Pro product line for fiscal year 2025. The company's financial reporting for net sales is disaggregated by product categories such as iPhone, but it does not break out revenue for the Vision Pro.",
+      "verification": {
+        "status": "verified",
+        "mode": "strict",
+        "n_claims": 2,
+        "n_figures": 0,
+        "n_supported": 0,
+        "failures": [],
+        "cited": [
+          "AAPL_10K_chunk_452"
+        ],
+        "not_disclosed": true,
+        "attempts": 1,
+        "repaired": false,
+        "error": null,
+        "contract_version": "da6f5bea0c8b"
+      },
+      "figure": {
+        "applicable": false,
+        "n_expected": 0,
+        "n_found": 0,
+        "figure_recall": null,
+        "figure_exact": null,
+        "primary": null,
+        "figure_primary": null,
+        "missing": []
+      },
+      "figure_draft": null,
+      "grounding": {
+        "applicable": false,
+        "n_figures": 0,
+        "n_grounded": 0,
+        "grounded": null,
+        "ungrounded": []
+      },
+      "agent_retrieval": {
+        "labelled": true,
+        "n_groups": 3,
+        "hit": false,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "first_rank": null
+      },
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9743264853168195,
+        "context_recall": 0.0
+      },
+      "judge_model": "gemini-3.1-flash-lite",
+      "judge_provider": "google",
+      "scored_at": "2027-01-01T06:36:23+00:00"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "qa_0022": {
+    "groups": [
+      [
+        "AMZN_10K_chunk_321",
+        "AMZN_10K_chunk_736"
+      ]
+    ],
+    "note": "Both chunks contain Amazon's FY2025 North America segment revenue."
+  },
+  "qa_0023": {
+    "groups": [
+      [
+        "AMZN_10K_chunk_321",
+        "AMZN_10K_chunk_736"
+      ]
+    ],
+    "note": "Both chunks identify North America, International and AWS as operating segments."
+  },
+  "qa_0064": {
+    "groups": [
+      [
+        "AAPL_10K_chunk_23"
+      ],
+      [
+        "AAPL_10K_chunk_369"
+      ],
+      [
+        "AAPL_10K_chunk_370"
+      ]
+    ],
+    "note": "The product description identifies Vision Pro within the wearables category, and the revenue-table chunks show combined product-category reporting without a separate Vision Pro revenue row."
+  }
+}

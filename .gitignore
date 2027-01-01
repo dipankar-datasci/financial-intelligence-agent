@@ -1,0 +1,54 @@
+# Environment variables
+.env*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Frontend dependencies and generated files
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Raw SEC financial filings
+data/sec_filings/
+
+# Generated databases and indexes
+data/chroma_db/
+data/facts.sqlite
+data/facts.sqlite-*
+data/bm25_index.pkl
+
+# Temporary development data
+data/chroma_test/
+data/download_test/
+
+# Intermediate evaluation caches
+eval/cache/
+
+
+# Private certificates
+*.pem
