@@ -571,7 +571,3 @@ The static frontend routes were generated successfully. Local production-mode te
 - Local API tests do not establish public-service security, concurrency capacity, or production reliability. Authentication, rate limiting, deployment configuration, and load testing should be reviewed before exposing the service publicly.
 
 The system is intended for financial research and information retrieval, not investment recommendations.
-
-## License and provenance
-
-This implementation adapts MIT-licensed source components from the [upstream financial research agent](https://github.com/shubham8kale/financial-research-agent). The research dashboard has a distinct visual design, and the filing snapshot, benchmark adaptations, and local experiments are documented separately. The local corpus, benchmark adaptations, and experimental results presented here correspond to this implementation. Preserve the original copyright and permission notices in `LICENSE` and any redistributed substantial portions of the software.
