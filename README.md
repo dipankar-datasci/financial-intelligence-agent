@@ -4,6 +4,15 @@ An evidence-grounded financial research system that answers questions about SEC 
 
 The system combines document retrieval with period-specific financial data to support research into company performance, operating segments, business risks, and financial metrics. Its retrieval configuration is selected through offline ablation experiments and end-to-end evaluation.
 
+## Application Preview
+
+![Financial Intelligence Agent Dashboard](docs/screenshots/dashboard.webp)
+
+The research dashboard provides company-specific financial
+research, suggested questions, conversation memory,
+evidence citations, answer verification, and execution
+metrics through an integrated Next.js interface.
+
 ## Highlights
 
 - **Five-company financial corpus:** 4,879 indexed document chunks and 6,210 structured XBRL facts.
