@@ -51,11 +51,17 @@ export default function Home() {
 
   const abortRef = useRef<AbortController | null>(null);
 
-  // Check the FastAPI connection periodically.
+  // Check backend health on demand instead of continuously polling.
+  // This allows Azure Container Apps to scale to zero when idle.
   useEffect(() => {
     const controller = new AbortController();
+    let checking = false;
 
     async function checkHealth() {
+      if (checking || controller.signal.aborted) return;
+
+      checking = true;
+
       try {
         const response = await fetch(
           `${API_BASE_URL}/health`,
@@ -71,6 +77,8 @@ export default function Home() {
 
         const health = await response.json();
 
+        if (controller.signal.aborted) return;
+
         setConnection(
           health.status === "healthy"
             ? "connected"
@@ -85,15 +93,25 @@ export default function Home() {
           setConnection("offline");
           setMcpAvailable(null);
         }
+      } finally {
+        checking = false;
       }
     }
 
+    function refreshHealth() {
+      void checkHealth();
+    }
+
+    // Initial connection check.
     void checkHealth();
 
-    const timer = setInterval(checkHealth, 30000);
+    // Refresh when the user returns or reconnects.
+    window.addEventListener("focus", refreshHealth);
+    window.addEventListener("online", refreshHealth);
 
     return () => {
-      clearInterval(timer);
+      window.removeEventListener("focus", refreshHealth);
+      window.removeEventListener("online", refreshHealth);
       controller.abort();
     };
   }, []);

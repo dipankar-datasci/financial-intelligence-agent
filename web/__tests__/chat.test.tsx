@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import {
   describe,
   it,
@@ -100,6 +100,51 @@ describe("Financial research dashboard", () => {
     expect(
       screen.getByText("MCP available")
     ).toBeInTheDocument();
+  });
+
+
+  it("checks backend health without continuous polling", async () => {
+    vi.useFakeTimers();
+
+    try {
+      installFetch(() => sseResponse([]));
+
+      function healthRequestCount() {
+        return vi.mocked(fetch).mock.calls.filter(
+          ([input]) => String(input).endsWith("/health")
+        ).length;
+      }
+
+      await act(async () => {
+        render(<Home />);
+      });
+
+      expect(healthRequestCount()).toBe(1);
+
+      // Simulate two minutes of inactivity.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(120000);
+      });
+
+      // No additional background health requests.
+      expect(healthRequestCount()).toBe(1);
+
+      // Simulate the user returning to the browser window.
+      await act(async () => {
+        window.dispatchEvent(new Event("focus"));
+      });
+
+      expect(healthRequestCount()).toBe(2);
+
+      // Simulate the internet connection returning.
+      await act(async () => {
+        window.dispatchEvent(new Event("online"));
+      });
+
+      expect(healthRequestCount()).toBe(3);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
 
