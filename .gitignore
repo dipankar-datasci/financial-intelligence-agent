@@ -52,3 +52,11 @@ eval/cache/
 
 # Private certificates
 *.pem
+
+# Static frontend production export
+web/out/
+
+# Additional private certificates and keys
+*.key
+*.pfx
+*.p12

@@ -1,0 +1,59 @@
+# Git metadata
+.git/
+.github/
+
+# Private environment variables
+.env*
+**/.env*
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Frontend - deployed separately on Azure Static Web Apps
+web/
+
+# Evaluation artifacts
+eval/cache/
+eval/results/
+eval/tool_metrics/
+
+# Documentation assets
+docs/screenshots/
+
+# Temporary data
+data/chroma_test/
+data/download_test/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Private certificates and keys
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Raw SEC filings not required by the current runtime image
+data/sec_filings/

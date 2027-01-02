@@ -26,6 +26,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from langchain_core.messages import ToolMessage
 from pydantic import BaseModel, Field
+from api.guard import QueryGuardMiddleware
+from api.body_limit import RequestBodyLimitMiddleware
 
 from agent import financial_agent, mcp_agent
 from agent.contract import averify_answer
@@ -98,7 +100,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Financial Intelligence Agent API", lifespan=lifespan)
-
+app.add_middleware(RequestBodyLimitMiddleware)
+app.add_middleware(QueryGuardMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_ORIGINS,

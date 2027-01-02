@@ -1,5 +1,11 @@
 # Financial Intelligence Agent
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Microsoft%20Azure-0078D4)](https://lively-glacier-0cecee500.3.azurestaticapps.net)
+
+**Live application:** [Financial Intelligence Agent](https://lively-glacier-0cecee500.3.azurestaticapps.net)
+
+The frontend is hosted on Azure Static Web Apps; the backend runs on Azure Container Apps. The backend scales to zero when idle, so the first request after inactivity may take longer. Public research requests are subject to usage limits.
+
 An evidence-grounded financial research system that answers questions about SEC 10-K filings using agentic retrieval-augmented generation, structured XBRL facts, deterministic financial calculations, and the Model Context Protocol (MCP). A FastAPI backend exposes this workflow through JSON and server-sent event (SSE) endpoints, consumed by a Next.js financial research dashboard.
 
 The system combines document retrieval with period-specific financial data to support research into company performance, operating segments, business risks, and financial metrics. Its retrieval configuration is selected through offline ablation experiments and end-to-end evaluation.
@@ -23,7 +29,10 @@ metrics through an integrated Next.js interface.
 - **Application API:** verified answers, source citations, streaming delivery, conversation memory, and direct-agent fallback.
 - **Request observability:** latency, token usage, estimated cost, tool activity, and trace identifiers.
 - **Research dashboard:** company selection, suggested questions, conversational research, citations, verification status, and expandable execution details.
-- **Automated testing:** 234 passing backend tests and 32 passing frontend tests in recorded local runs.
+- **Automated testing:** 255 passing backend tests and 33 passing frontend tests in recorded local runs.
+- **Azure deployment:** static Next.js frontend and containerized FastAPI and MCP services.
+- **Request protection:** rate limits, concurrency limits, request body limits, body-read timeouts, restricted CORS, and HTTPS ingress.
+- **Cost-aware infrastructure:** Consumption hosting, scale-to-zero, and event-driven frontend health checks.
 - **Measured performance:** evaluated two end-to-end configurations on 71 benchmark questions, with 100% scoring coverage.
 
 ## Architecture
@@ -69,6 +78,48 @@ flowchart TD
 
 Traditional RAG provides a non-agent baseline for question answering. The agentic path chooses tools dynamically, and the evaluated agent workflow verifies answers before they are served. The API integrates conversation memory and query metering on both the MCP and direct-agent paths. Streaming delivers the served answer after verification rather than exposing an unverified draft.
 
+## Cloud deployment architecture
+
+```mermaid
+flowchart TD
+    USER["Browser / researcher"] --> SWA["Azure Static Web Apps - East Asia"]
+    SWA -->|"HTTPS / JSON / SSE"| API
+    subgraph ACA["Azure Container Apps - Korea Central"]
+        API["FastAPI container - port 8001"] --> GUARD["Request protection"]
+        GUARD --> AGENT["LangGraph agent"]
+        AGENT -->|"Streamable HTTP over localhost"| MCP["FastMCP container - port 8000"]
+        MCP --> TOOLS["Financial tools"]
+        AGENT -. "Direct fallback" .-> TOOLS
+        TOOLS --> DATA["Packaged financial indexes and facts"]
+        DATA --- CHROMA[("ChromaDB")]
+        DATA --- BM25[("BM25 index")]
+        DATA --- FACTS[("SQLite XBRL facts")]
+    end
+    AGENT --> GEMINI["Gemini API"]
+    GHCR["Private GitHub Container Registry"] -. "Image deployment" .-> ACA
+```
+
+FastAPI and FastMCP run as two containers within one Container App replica,
+using the same versioned image. Each container has its own copy of the
+packaged model weights and financial indexes; the MCP server is not
+separately exposed to the public internet. The direct-agent path can use the
+local data in the API container when MCP is unavailable.
+
+| Deployment component | Configuration |
+|---|---|
+| Frontend | Azure Static Web Apps, Free SKU, East Asia |
+| Backend | Azure Container Apps, Korea Central, Consumption profile |
+| Image registry | Private GHCR package |
+| Compute per replica | 2 vCPUs, 4 GiB total across both containers |
+| Scaling | 0–1 replicas, HTTP-based scaling |
+| Public ingress | HTTPS to FastAPI port 8001 |
+| Frontend connection checks | On initial load, window focus, or network reconnect |
+
+The deployed backend was observed scaling to zero when idle and returning to
+one replica after access. This reduces idle compute usage but does not
+guarantee zero hosting costs. The connection badge reflects the last health
+check rather than continuously measured availability.
+
 ## Technology stack
 
 | Component | Technology |
@@ -91,8 +142,13 @@ Traditional RAG provides a non-agent baseline for question answering. The agenti
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
 | Markdown rendering | react-markdown, remark-gfm |
 | Automated testing | pytest, Vitest, React Testing Library |
+| Containerization | Docker, Docker Compose |
+| Container registry | GitHub Container Registry (GHCR) |
+| Backend hosting | Azure Container Apps |
+| Frontend hosting | Azure Static Web Apps |
+| Cloud deployment | Azure CLI, declarative YAML, Static Web Apps CLI |
 
-Embeddings, retrieval indexes, reranking, financial fact lookup, and calculations run locally. LLM inference and RAGAS judging require API access.
+Embeddings, retrieval indexes, reranking, financial fact lookup, and calculations run within the Python process or its container, without a remote embedding API. LLM inference and RAGAS judging require API access.
 
 ## Financial dataset
 
@@ -192,7 +248,7 @@ The web application provides a dedicated research workspace with a navy-and-teal
 - Reuse a conversation thread for follow-up questions, or begin a fresh thread using **New Research**.
 - Display backend and MCP availability, request errors and interrupted-stream errors.
 
-Sources are displayed as evidence identifiers rather than navigable SEC filing links. The dashboard's coverage totals describe the evaluated local corpus.
+Sources are displayed as evidence identifiers rather than navigable SEC filing links. The dashboard's coverage totals describe the evaluated corpus snapshot, including the copy packaged in the deployed image.
 
 ### Production-mode integration example
 
@@ -213,6 +269,24 @@ The following observations were recorded locally using the production frontend b
 
 The second question, "And in fiscal year 2025?", uses earlier conversation context but retrieves and verifies a different financial fact. These are individual local integration observations, not representative production latency or billing measurements.
 
+### Cloud integration observations
+
+The deployed frontend was tested against the Azure-hosted MCP backend.
+The following individual results were observed in live browser tests:
+
+| Research task | Result | Reported latency |
+|---|---|---:|
+| Apple iPhone revenue, FY2026 | $254,098 million; verified | — |
+| Follow-up, FY2025 | $209,586 million; verified | 12.79 s |
+| FY2025–FY2026 iPhone revenue growth | 21.24%; both input facts cited | 10.02 s |
+| Amazon AWS net sales, FY2025 | $128,725 million; verified | — |
+
+The follow-up observation used one previous conversation turn and the
+MCP backend. The growth calculation cited the FY2025 and FY2026 XBRL facts.
+These observations demonstrate integration with the indexed corpus; they
+are not independent source audits, load tests, or representative latency
+benchmarks.
+
 ## Repository structure
 
 ```text
@@ -221,7 +295,7 @@ financial-intelligence-agent/
 ├── ingestion/       # SEC download, parsing, chunking and XBRL extraction
 ├── retrieval/       # Retrieval, ranking and structured fact lookup
 ├── mcp_server/      # MCP financial tools
-├── api/             # FastAPI routes, streaming, citations and fallback
+├── api/             # FastAPI routes, streaming, fallback and request protection
 ├── web/             # Next.js research dashboard
 │   ├── app/         # Page, application layout and styles
 │   ├── components/  # Research UI components
@@ -232,6 +306,13 @@ financial-intelligence-agent/
 ├── eval/            # Benchmarks, metric implementations and results
 ├── tests/           # Automated component and contract tests
 ├── data/            # Locally generated corpus and indexes
+├── azure/           # Declarative Azure Container App template
+│   └── containerapp.yaml
+├── docs/
+│   └── screenshots/dashboard.webp
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
 ├── .env.example
 ├── .gitignore
 ├── conftest.py      # Offline test configuration
@@ -355,12 +436,18 @@ Use Node.js 20.19 or newer (the local build was tested with Node.js 24.12.0 and 
 
 Open http://localhost:3000. Configure the browser-facing API base URL using the environment setting read by `web/lib/config.ts` in `web/.env.local`, pointing to `http://127.0.0.1:8001` for local development. Confirm that the backend permits requests from the frontend origin. Keep the frontend's local environment file out of version control; never put private LLM credentials in browser-facing settings.
 
-To run the optimized frontend locally instead, stop the development server and run these commands from `web/`:
+To serve the static production export locally instead, stop the development
+server and run these commands from `web/` (with the local API URL set in
+`.env.local`):
 
 ```powershell
 npm run build
-npm run start
+python -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
+
+Next.js static export produces the deployable files in `web/out/`.
+The browser-facing API base URL is embedded at build time through
+`NEXT_PUBLIC_API_BASE_URL`. Rebuild if that URL changes.
 
 | Service | Local address |
 |---|---|
@@ -375,6 +462,78 @@ npm run start
 - What were Amazon's AWS net sales in 2025?
 - Compare the major business risks of Apple and Microsoft.
 - And in fiscal year 2025? (after an appropriate preceding question)
+
+## Docker-based local setup
+
+After the credentials and local indexes have been prepared (Getting started,
+steps 1–3), Docker Compose can be used instead of launching the two Python
+services manually. Docker requires a Linux container runtime.
+
+From the repository root, check that the required snapshot files exist:
+
+```powershell
+Test-Path data/chroma_db/chroma.sqlite3
+Test-Path data/facts.sqlite
+Test-Path data/bm25_index.pkl
+```
+
+All three checks should return `True`. With Docker running:
+
+```powershell
+docker compose config --quiet
+docker compose build mcp-server
+docker compose up -d --no-build
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:8001/health
+```
+
+The image contains CPU inference dependencies, the embedding and reranking
+models, and the local financial snapshot. Initial builds may take several
+minutes and require several gigabytes of disk space. Supply credentials
+through the configured environment at runtime; do not bake secrets into the
+image.
+
+Start the frontend separately as described in step 8. Stop the containers
+when finished:
+
+```powershell
+docker compose down
+```
+
+For detailed infrastructure configuration, deployment commands, and operational guidance, see the [Azure deployment guide](docs/DEPLOYMENT.md).
+
+## Cloud deployment and operation
+
+The public demo uses the deployment template at
+[`azure/containerapp.yaml`](azure/containerapp.yaml), the versioned backend
+image in GHCR, and the static export of the Next.js frontend.
+
+Deployment sequence:
+
+1. Prepare the financial indexes and validate the backend with Docker Compose.
+2. Build and push a versioned image to the private container registry.
+3. Create an Azure Container Apps environment that supports multiple containers
+   per replica and deploy the API and MCP containers using the template.
+4. Supply registry credentials and the Gemini API key as deployment secrets.
+   Keep secret values out of Git, image layers and frontend configuration.
+5. Enable public HTTPS ingress for the FastAPI service and configure
+   `FRONTEND_ORIGINS` for the deployed frontend origin.
+6. Build the static frontend with the HTTPS API URL as
+   `NEXT_PUBLIC_API_BASE_URL`, then deploy `web/out/` to Azure Static Web Apps.
+7. Verify API health, CORS, JSON and SSE requests, evidence verification,
+   follow-ups, request protection and automatic replica restart.
+
+The live configuration enables the API guard and uses a three-request
+per-minute limit, a 50-request per-day limit, one concurrent research query,
+a 32 KiB maximum request body and a 15-second body-read timeout. These are
+application-level limits, not a persistent provider quota or a guarantee
+against abuse. Rate-limit counters can reset when a replica restarts.
+
+The public API uses HTTPS and restricts allowed browser origins, but CORS is
+not authentication. The health endpoint does not consume the research quota.
+Avoid continuous external health polling, which can prevent the backend from
+scaling to zero. Monitor Azure usage and credit availability separately
+from the estimated LLM costs reported by the application.
 
 ## Backend API
 
@@ -506,14 +665,23 @@ python -m pytest tests -v
 Latest full-suite local result (Python 3.11.18, Windows):
 
 ```text
-234 passed, 1 warning in 41.92s
+255 passed, 1 warning in 231.24s
 ```
 
-The 110 additional API and integration-contract tests passed in 10.28 seconds, covering API boundaries, shared deadlines, streaming, disconnect cancellation, usage metadata, thread isolation, terminal failures, verification, and fact citations. The full suite includes the earlier component tests. One LangGraph deprecation warning remains.
+The full backend suite covers retrieval, financial calculations, agent
+orchestration, evidence verification, API boundaries, shared deadlines,
+streaming, disconnect cancellation, usage metadata, thread isolation,
+terminal failures, fact citations, rate limiting, concurrent requests,
+request body limits, and slow-body timeouts. One LangGraph deprecation
+warning remains.
 
 The root `conftest.py` disables live verification calls and external tracing during ordinary pytest runs. Dedicated verification tests explicitly exercise the relevant modes with fake models. Runtime strict verification is configured independently of pytest.
 
-Live local integration checks also passed for MCP discovery, JSON queries, SSE delivery, cited XBRL facts, multi-turn memory, and direct fallback when the MCP server is stopped. These checks supplement automated tests but do not establish deployment or load-test performance.
+Live local integration checks also passed for MCP discovery, JSON queries,
+SSE delivery, cited XBRL facts, multi-turn memory, and direct fallback when
+the MCP server is stopped. Cloud integration and request-protection smoke
+tests supplement the automated suite; they do not establish load capacity
+or comprehensive security.
 
 To inspect the evaluation benchmark without calling an LLM:
 
@@ -548,22 +716,39 @@ Recorded local outcomes:
 | TypeScript | Passed |
 | ESLint | Passed |
 | Thread utilities and request contract | 7 passed |
-| Research dashboard | 6 passed |
+| Research dashboard | 7 passed |
 | Markdown rendering and security | 8 passed |
 | SSE reliability | 5 passed |
 | Verification UI | 6 passed |
-| **Frontend test total** | **32 passed across 5 test files** |
-| npm audit | 0 reported vulnerabilities at the time of the check |
-| Next.js production build | Passed |
+| **Frontend test total** | **33 passed across 5 test files** |
+| Next.js static production build | Passed |
 
-The static frontend routes were generated successfully. Local production-mode testing also demonstrated a verified MCP query, cited evidence, execution metadata and a successful follow-up conversation. These checks do not establish mobile compatibility, public deployment security or load capacity.
+The frontend suite includes a regression test confirming that the dashboard
+does not continuously poll backend health and refreshes on focus or network
+reconnection. Static export and cloud deployment succeeded; the cloud UI
+also returned verified answers with citations and execution metadata.
+These checks do not establish mobile compatibility, comprehensive security,
+or load capacity. A fresh dependency audit should be run before release.
 
-## Development status
+## Deployment and validation status
 
-- Data ingestion, retrieval, agent tools, answer verification, MCP integration, and the 71-question evaluation are implemented and validated locally.
-- The FastAPI backend, SSE streaming, citations, memory, request metering, and fallback are implemented and locally tested.
-- The Next.js research dashboard is implemented, integrated with the local API and tested with a production build.
-- Public deployment and deployment-specific security, configuration and reliability checks are pending.
+- Financial ingestion, retrieval, tools, evidence verification, MCP integration,
+  and the 71-question evaluation are implemented and validated locally.
+- The FastAPI backend, MCP service, and Next.js dashboard are integrated and
+  deployed on Azure.
+- Docker Compose integration checks passed for JSON queries, streaming,
+  conversation memory, and direct-agent fallback.
+- Cloud functional and request-protection smoke tests passed, including
+  rejected oversized bodies, rate limits, and health checks during limiting.
+- Live browser testing exercised structured fact lookup, follow-up questions,
+  semantic retrieval, company comparison and financial calculations.
+- Automatic scale-to-zero and replica restart were observed.
+- Latest recorded local automated suites: **288 passing tests**
+  (255 backend and 33 frontend).
+
+The application is a cloud-deployed financial research prototype with
+production-oriented safeguards, not a certified enterprise or
+high-concurrency service.
 
 ## Limitations
 
@@ -577,6 +762,17 @@ The static frontend routes were generated successfully. Local production-mode te
 - Source cards display internal identifiers, not full source passages or clickable SEC filing URLs.
 - Coverage counters reflect the evaluated snapshot and must be updated when the indexed corpus changes.
 - Mobile responsiveness and accessibility have not been comprehensively audited.
-- Local API tests do not establish public-service security, concurrency capacity, or production reliability. Authentication, rate limiting, deployment configuration, and load testing should be reviewed before exposing the service publicly.
+- Public deployment includes HTTPS, restricted CORS, rate limiting,
+  concurrency control, and request body protection, but does not include
+  application authentication or durable, distributed rate limiting.
+  Comprehensive security, abuse-resistance and load testing remain outstanding.
+- Scale-to-zero introduces cold-start delays and can reset conversation memory
+  and process-local rate-limit counters. A long idle period may interrupt
+  follow-up context.
+- The deployed corpus is a packaged snapshot. Refreshing it requires rebuilding
+  and redeploying the image.
+- Public availability depends on Azure credits, service availability, and
+  external LLM quotas. Estimated LLM request costs are not actual Azure
+  billing records.
 
 The system is intended for financial research and information retrieval, not investment recommendations.

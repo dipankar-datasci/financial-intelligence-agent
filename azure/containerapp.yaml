@@ -1,0 +1,306 @@
+# ==========================================
+# Financial Intelligence Agent
+# Azure Container Apps deployment template
+# ==========================================
+
+name: ca-financial-intelligence-agent
+location: koreacentral
+type: Microsoft.App/containerApps
+
+properties:
+
+  # Populated securely during deployment.
+  environmentId: "__AZURE_ENVIRONMENT_ID__"
+
+  workloadProfileName: Consumption
+
+  # ========================================
+  # Application configuration
+  # ========================================
+
+  configuration:
+
+    activeRevisionsMode: Single
+
+    # Public HTTPS ingress for the FastAPI backend.
+    ingress:
+      external: true
+      targetPort: 8001
+      transport: auto
+      allowInsecure: false
+
+    # Replace placeholders at deployment time.
+    # Never store actual credentials here.
+    secrets:
+      - name: ghcr-pull-token
+        value: "__GHCR_PULL_TOKEN__"
+
+      - name: gemini-api-key
+        value: "__GEMINI_API_KEY__"
+
+    # Private GitHub Container Registry.
+    registries:
+      - server: ghcr.io
+        username: dipankar-datasci
+        passwordSecretRef: ghcr-pull-token
+
+  # ========================================
+  # Container configuration
+  # ========================================
+
+  template:
+
+    containers:
+
+      # ====================================
+      # FastAPI backend
+      # ====================================
+
+      - name: api-server
+
+        image: ghcr.io/dipankar-datasci/financial-intelligence-agent:v0.1.1
+
+        # Allow MCP to start before FastAPI
+        # begins discovering its tools.
+        command:
+          - /bin/sh
+          - -c
+
+        args:
+          - |
+            python - <<'PY'
+            import socket
+            import time
+
+            for attempt in range(60):
+                try:
+                    with socket.create_connection(
+                        ("127.0.0.1", 8000),
+                        timeout=1
+                    ):
+                        print("MCP server is available.", flush=True)
+                    break
+                except OSError:
+                    time.sleep(1)
+            else:
+                print(
+                    "MCP unavailable; starting with direct fallback.",
+                    flush=True
+                )
+            PY
+
+            exec python -m uvicorn api.main:app \
+                --host 0.0.0.0 \
+                --port 8001
+
+        resources:
+          cpu: 1.0
+          memory: 2Gi
+
+        env:
+
+          # LLM configuration
+          - name: GEMINI_API_KEY
+            secretRef: gemini-api-key
+
+          - name: LLM_MODEL
+            value: "gemini-3.1-flash-lite"
+
+          # Internal MCP communication
+          - name: MCP_SERVER_URL
+            value: "http://127.0.0.1:8000/mcp"
+
+          # Database configuration
+          - name: CHROMA_PERSIST_DIR
+            value: "/app/data/chroma_db"
+
+          # Retrieval configuration
+          - name: RETRIEVAL_MODE
+            value: "dense"
+
+          - name: RETRIEVAL_K
+            value: "5"
+
+          - name: RETRIEVAL_FETCH_K
+            value: "25"
+
+          - name: RETRIEVAL_RRF_K
+            value: "60"
+
+          - name: RETRIEVAL_DENSE_WEIGHT
+            value: "1.0"
+
+          - name: RETRIEVAL_SPARSE_WEIGHT
+            value: "1.0"
+
+          - name: RETRIEVAL_RERANK
+            value: "true"
+
+          - name: RETRIEVAL_RERANK_MODEL
+            value: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+          - name: RETRIEVAL_TICKER_FILTER
+            value: "inferred"
+
+          # Agent configuration
+          - name: AGENT_TIMEOUT_SECONDS
+            value: "120"
+
+          - name: AGENT_BATCH_RULE
+            value: "off"
+
+          - name: VERIFY_MODE
+            value: "strict"
+
+          # API protection and rate limiting
+          - name: API_GUARD_ENABLED
+            value: "true"
+
+          - name: API_REQUESTS_PER_MINUTE
+            value: "3"
+
+          - name: API_REQUESTS_PER_DAY
+            value: "50"
+
+          - name: API_MAX_CONCURRENT_QUERIES
+            value: "1"
+
+          - name: API_MAX_BODY_BYTES
+            value: "32768"
+
+          - name: API_BODY_TIMEOUT_SECONDS
+            value: "15"
+
+          # Conversation memory
+          - name: THREAD_MEMORY
+            value: "on"
+
+          - name: THREAD_MEMORY_MAX_TURNS
+            value: "6"
+
+          - name: THREAD_MEMORY_TTL_SECONDS
+            value: "1800"
+
+          - name: THREAD_MEMORY_MAX_THREADS
+            value: "500"
+
+          # Allowed frontend origin for CORS.
+          - name: FRONTEND_ORIGINS
+            value: "https://lively-glacier-0cecee500.3.azurestaticapps.net"
+
+          # Optional external tracing
+          - name: LANGSMITH_TRACING
+            value: "false"
+
+        # FastAPI health probes
+        probes:
+
+          - type: Startup
+            tcpSocket:
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 10
+
+          - type: Readiness
+            httpGet:
+              path: /health
+              port: 8001
+              scheme: HTTP
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          - type: Liveness
+            tcpSocket:
+              port: 8001
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+      # ====================================
+      # MCP financial research server
+      # ====================================
+
+      - name: mcp-server
+
+        image: ghcr.io/dipankar-datasci/financial-intelligence-agent:v0.1.1
+
+        command:
+          - python
+          - -m
+          - mcp_server.server
+
+        resources:
+          cpu: 1.0
+          memory: 2Gi
+
+        env:
+
+          # Database configuration
+          - name: CHROMA_PERSIST_DIR
+            value: "/app/data/chroma_db"
+
+          # Retrieval configuration
+          - name: RETRIEVAL_MODE
+            value: "dense"
+
+          - name: RETRIEVAL_K
+            value: "5"
+
+          - name: RETRIEVAL_FETCH_K
+            value: "25"
+
+          - name: RETRIEVAL_RRF_K
+            value: "60"
+
+          - name: RETRIEVAL_DENSE_WEIGHT
+            value: "1.0"
+
+          - name: RETRIEVAL_SPARSE_WEIGHT
+            value: "1.0"
+
+          - name: RETRIEVAL_RERANK
+            value: "true"
+
+          - name: RETRIEVAL_RERANK_MODEL
+            value: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+          - name: RETRIEVAL_TICKER_FILTER
+            value: "inferred"
+
+        # MCP health probes
+        probes:
+
+          - type: Startup
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 10
+
+          - type: Liveness
+            tcpSocket:
+              port: 8000
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+    # ======================================
+    # Replica scaling
+    # ======================================
+
+    scale:
+
+      # Scale to zero when idle to reduce costs.
+      minReplicas: 0
+
+      maxReplicas: 1
+
+      rules:
+        - name: http-scaling
+          http:
+            metadata:
+              concurrentRequests: "5"
